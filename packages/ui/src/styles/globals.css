@@ -127,3 +127,107 @@
     @apply bg-background text-foreground;
     }
 }
+
+/* ==========================================================================
+   The Clubhouse — brand layer
+   Palette sampled from the brand mockup. Adjust here to re-tone the whole site.
+   ========================================================================== */
+
+:root {
+    /* Raw brand ramp */
+    --ch-espresso: #19120a;      /* darkest — footer bar, gallery band */
+    --ch-cocoa: #241608;         /* dark section fill */
+    --ch-bark: #32200e;          /* raised dark surface */
+    --ch-bark-soft: #3f2c18;     /* hairline / border on dark */
+
+    --ch-gold: #c9913c;          /* primary action */
+    --ch-gold-soft: #e4b061;     /* highlight / gradient top */
+    --ch-gold-deep: #9a6b28;     /* gradient bottom, pressed */
+    --ch-clay: #bda07c;          /* muted tan accent */
+
+    --ch-sand: #efe5d8;          /* main cream section */
+    --ch-sand-light: #f4ede2;    /* alternating cream section */
+    --ch-card: #f8f3ec;          /* card on cream */
+    --ch-ink: #1b140c;           /* body copy on cream */
+    --ch-ink-soft: #5d4e3d;      /* secondary copy on cream */
+
+    /* shadcn semantic tokens re-pointed at the brand ramp */
+    --background: var(--ch-sand-light);
+    --foreground: var(--ch-ink);
+    --card: var(--ch-card);
+    --card-foreground: var(--ch-ink);
+    --popover: var(--ch-card);
+    --popover-foreground: var(--ch-ink);
+    --primary: var(--ch-gold);
+    --primary-foreground: #1b140c;
+    --secondary: var(--ch-sand);
+    --secondary-foreground: var(--ch-ink);
+    --muted: var(--ch-sand);
+    --muted-foreground: var(--ch-ink-soft);
+    --accent: var(--ch-gold-soft);
+    --accent-foreground: #1b140c;
+    --border: color-mix(in srgb, var(--ch-ink) 14%, transparent);
+    --input: color-mix(in srgb, var(--ch-ink) 18%, transparent);
+    --ring: var(--ch-gold);
+    --radius: 0.5rem;
+}
+
+@theme inline {
+    --color-espresso: var(--ch-espresso);
+    --color-cocoa: var(--ch-cocoa);
+    --color-bark: var(--ch-bark);
+    --color-bark-soft: var(--ch-bark-soft);
+    --color-gold: var(--ch-gold);
+    --color-gold-soft: var(--ch-gold-soft);
+    --color-gold-deep: var(--ch-gold-deep);
+    --color-clay: var(--ch-clay);
+    --color-sand: var(--ch-sand);
+    --color-sand-light: var(--ch-sand-light);
+    --color-ink: var(--ch-ink);
+    --color-ink-soft: var(--ch-ink-soft);
+
+    --font-display: var(--font-display);
+    --font-script: var(--font-script);
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    }
+}
+
+@layer components {
+    /* Small uppercase label that sits above a section heading */
+    .ch-eyebrow {
+        font-family: var(--font-display), sans-serif;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+    }
+
+    /* Heavy condensed display heading used across every section */
+    .ch-display {
+        font-family: var(--font-display), sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        line-height: 0.95;
+        text-transform: uppercase;
+    }
+
+    /* Hide scrollbars on the horizontal carousels without losing scrollability */
+    .ch-no-scrollbar {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .ch-no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@layer base {
+    /* Anchor targets must clear the fixed header. */
+    section[id] {
+        scroll-margin-top: 4.5rem;
+    }
+}

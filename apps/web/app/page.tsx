@@ -1,19 +1,31 @@
-import { Button } from "@workspace/ui/components/button"
+import { Events } from "@/components/site/events"
+import { Experience } from "@/components/site/experience"
+import { FindUs } from "@/components/site/find-us"
+import { Gym } from "@/components/site/gym"
+import { Hero } from "@/components/site/hero"
+import { Moments } from "@/components/site/moments"
+import { ScanMenu } from "@/components/site/scan-menu"
+import { SiteFooter } from "@/components/site/site-footer"
+import { SiteHeader } from "@/components/site/site-header"
+import { TasteMenu } from "@/components/site/taste-menu"
+import { Testimonials } from "@/components/site/testimonials"
 
-export default function Page() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="text-muted-foreground font-mono text-xs">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <Experience />
+        <TasteMenu />
+        <ScanMenu />
+        <Moments />
+        <Testimonials />
+        <Gym />
+        <Events />
+        <FindUs />
+      </main>
+      <SiteFooter />
+    </>
   )
 }

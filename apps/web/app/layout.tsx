@@ -1,15 +1,57 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { Dancing_Script, Inter, Outfit } from "next/font/google"
 
 import "@workspace/ui/globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@workspace/ui/lib/utils";
+import { cn } from "@workspace/ui/lib/utils"
+import { site } from "@/lib/site-config"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+// Display face for headings, nav and buttons.
+const fontDisplay = Outfit({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-display",
+  display: "swap",
 })
+
+// Body copy.
+const fontSans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+})
+
+// Handwritten accent, used for the wordmark and the pull quotes.
+const fontScript = Dancing_Script({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-script",
+  display: "swap",
+})
+
+export const metadata: Metadata = {
+  title: `${site.name} Abuja — ${site.tagline}`,
+  description:
+    "Restaurant, bar, pool and fully equipped gym in Life Camp, Abuja. Great food, signature drinks, poolside dining and unforgettable events.",
+  keywords: [
+    "restaurant Abuja",
+    "Life Camp Abuja",
+    "poolside dining Abuja",
+    "gym Abuja",
+    "event venue Abuja",
+    "The Clubhouse Abuja",
+  ],
+  openGraph: {
+    title: `${site.name} Abuja — ${site.tagline}`,
+    description:
+      "Dine. Unwind. Train. Celebrate. Restaurant, bar, pool and gym in Life Camp, Abuja.",
+    locale: "en_NG",
+    type: "website",
+    images: [{ url: "/images/hero-poolside.jpg", width: 1672, height: 941 }],
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#19120a",
+}
 
 export default function RootLayout({
   children,
@@ -18,13 +60,16 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-NG"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn(
+        "scroll-smooth antialiased",
+        fontSans.variable,
+        fontDisplay.variable,
+        fontScript.variable
+      )}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body className="bg-sand-light">{children}</body>
     </html>
   )
 }
