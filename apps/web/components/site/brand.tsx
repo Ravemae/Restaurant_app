@@ -37,41 +37,54 @@ export function Logo({
 }
 
 /**
- * Faint palm-frond watermark used to warm up the flat cream and brown bands.
+ * The tropical palm mural from the printed menu, used as the backdrop for the
+ * page bands so the site and the menu read as one piece. `tone` picks the cream
+ * artwork (brown ink on pale ground) or the espresso-and-gold counterpart.
  * Purely decorative — hidden from assistive tech.
  */
-export function PalmDecor({
+const mural = {
+  cream: "/images/brand/palm-mural.jpg",
+  dark: "/images/brand/palm-mural-dark.jpg",
+} as const
+
+export function PalmBackdrop({
+  tone = "cream",
+  /**
+   * How much of the mural shows through, 0–1. The printed menu keeps it faint
+   * behind copy and lets it come forward in the margins, so the default is low.
+   */
+  strength = 0.34,
+  position = "center",
   className,
-  flip = false,
 }: {
+  tone?: "cream" | "dark"
+  strength?: number
+  position?: string
   className?: string
-  flip?: boolean
 }) {
+  // The scrim is the section's own surface colour, so the mural settles into
+  // the band instead of competing with the text on top of it.
+  const scrim = tone === "cream" ? "var(--ch-sand-light)" : "var(--ch-espresso)"
+
   return (
-    <svg
-      viewBox="0 0 220 260"
+    <div
       aria-hidden
-      className={cn("pointer-events-none select-none", className)}
-      style={flip ? { transform: "scaleX(-1)" } : undefined}
+      className={cn("pointer-events-none absolute inset-0 -z-10", className)}
     >
-      <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-        {/* Central rib */}
-        <path d="M20 8 C 70 60, 108 140, 120 252" />
-        {/* Leaflets, fanning out along the rib on both sides */}
-        {Array.from({ length: 13 }).map((_, i) => {
-          const t = i / 12
-          const x = 20 + 100 * t * t * 1.0
-          const y = 8 + 244 * (0.25 * t + 0.75 * t * t)
-          const spread = 74 * (1 - 0.55 * t) + 18
-          return (
-            <g key={i}>
-              <path d={`M${x} ${y} C ${x - spread * 0.5} ${y - 6}, ${x - spread * 0.85} ${y + 14}, ${x - spread} ${y + 34}`} />
-              <path d={`M${x} ${y} C ${x + spread * 0.5} ${y - 4}, ${x + spread * 0.8} ${y + 16}, ${x + spread * 0.92} ${y + 38}`} />
-            </g>
-          )
-        })}
-      </g>
-    </svg>
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: `url(${mural[tone]})`,
+          backgroundSize: "cover",
+          backgroundPosition: position,
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+      <div
+        className="absolute inset-0"
+        style={{ backgroundColor: scrim, opacity: 1 - strength }}
+      />
+    </div>
   )
 }
 

@@ -1,7 +1,7 @@
 import QRCode from "qrcode"
 import { QrCode, BookOpen, Hand, Smile } from "lucide-react"
 
-import { PalmDecor } from "@/components/site/brand"
+import { PalmBackdrop } from "@/components/site/brand"
 import { menuUrl, scanSteps } from "@/lib/site-config"
 
 const stepIcons = [QrCode, BookOpen, Hand, Smile]
@@ -17,11 +17,7 @@ export async function ScanMenu() {
 
   return (
     <section className="relative isolate overflow-hidden bg-cocoa py-16 lg:py-20">
-      <PalmDecor className="absolute -top-20 -left-20 w-[320px] text-gold/[0.07]" />
-      <PalmDecor
-        flip
-        className="absolute -right-20 -bottom-24 w-[340px] text-gold/[0.07]"
-      />
+      <PalmBackdrop tone="dark" />
 
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 lg:grid-cols-3 lg:gap-8 lg:px-10">
         <div>

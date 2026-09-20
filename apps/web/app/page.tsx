@@ -3,6 +3,7 @@ import { Experience } from "@/components/site/experience"
 import { FindUs } from "@/components/site/find-us"
 import { Gym } from "@/components/site/gym"
 import { Hero } from "@/components/site/hero"
+import { LocationMap } from "@/components/site/location-map"
 import { Moments } from "@/components/site/moments"
 import { ScanMenu } from "@/components/site/scan-menu"
 import { SiteFooter } from "@/components/site/site-footer"
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Gym />
         <Events />
         <FindUs />
+        <LocationMap />
       </main>
       <SiteFooter />
     </>

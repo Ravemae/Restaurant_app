@@ -19,11 +19,13 @@ export const site = {
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=TAK+Continental+Estate+Aliyu+Mohammed+Road+Life+Camp+Abuja",
   phones: ["0807 704 0404", "0809 444 8844"],
+  email: "theclubhouseabuja@gmail.com",
   // Nigerian numbers in international form, digits only — required by wa.me.
   whatsapp: "2348077040404",
   social: {
     handle: "@theclubhouseabuja",
     instagram: "https://instagram.com/theclubhouseabuja",
+    facebookName: "The Clubhouse Restaurant & Resort",
     facebook: "https://facebook.com/theclubhouseabuja",
     tiktok: "https://tiktok.com/@theclubhouseabuja",
   },
@@ -37,7 +39,10 @@ export const site = {
     },
     {
       label: "Bar",
-      rows: [{ days: "Mon – Sun", time: "11AM – Midnight" }],
+      rows: [
+        { days: "Mon", time: "11AM – Midnight" },
+        { days: "Tue – Sun", time: "10AM – Midnight" },
+      ],
     },
   ],
 }
@@ -137,7 +142,7 @@ export const menuHighlights: MenuItem[] = [
   { name: "Grilled Salmon", price: 45000, category: "Kitchen", image: null },
   { name: "Mojito", price: 12000, category: "Bar", image: "/images/menu-mojito.jpg" },
   { name: "Mixed Grill", price: 22500, category: "Kitchen", image: null },
-  { name: "Passion Martini", price: 14000, category: "Bar", image: "/images/menu-cocktail-gold.jpg" },
+  { name: "Tequila Sunrise", price: 12000, category: "Bar", image: "/images/menu-cocktail-gold.jpg" },
   { name: "Pepperoni Pizza", price: 21000, category: "Kitchen", image: null },
 ]
 

@@ -57,6 +57,22 @@ The experience cards are narrow and tall, so a landscape photo will be cropped t
 its centre column — crop to portrait first, or set `focus` on the card to shift
 the framing.
 
+## The palm mural
+
+The cream tropical mural behind every band is lifted straight from the printed
+menu (`assets/menu/CLUBHOUSE MENU APRIL 2026.pdf FINAL.pdf`), so the site and the
+menu read as one piece.
+
+- `public/images/brand/palm-mural.jpg` — the cream artwork, as printed.
+- `public/images/brand/palm-mural-dark.jpg` — the same mural rebuilt as gold
+  fronds on an espresso ground, for the dark bands.
+
+`<PalmBackdrop />` paints it behind a section. It takes a `strength` (0–1,
+default `0.34`) that controls how far the mural comes forward; the remainder is
+a scrim in the section's own surface colour, which is what keeps body copy
+legible. Dense content sits on a translucent cream panel over the top, the same
+way the printed food lists do — see `taste-menu.tsx`.
+
 ## Theming
 
 Brand colours and fonts are defined once in

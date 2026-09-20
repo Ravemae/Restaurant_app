@@ -1,7 +1,7 @@
 import Image from "next/image"
 
 import { cn } from "@workspace/ui/lib/utils"
-import { PalmDecor } from "@/components/site/brand"
+import { PalmBackdrop } from "@/components/site/brand"
 import { ArrowLink, SectionHeading } from "@/components/site/cta"
 import { experiences } from "@/lib/site-config"
 
@@ -17,11 +17,7 @@ export function Experience() {
       id="experience"
       className="relative isolate overflow-hidden bg-sand py-20 lg:py-24"
     >
-      <PalmDecor className="absolute -top-16 -left-24 w-[300px] text-ink/[0.055]" />
-      <PalmDecor
-        flip
-        className="absolute -right-24 -bottom-24 w-[340px] text-ink/[0.05]"
-      />
+      <PalmBackdrop />
 
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-14 lg:px-10">
         <div className="lg:pt-4">

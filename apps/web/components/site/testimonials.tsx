@@ -3,7 +3,7 @@
 import { useState } from "react"
 
 import { cn } from "@workspace/ui/lib/utils"
-import { PalmDecor, Stars } from "@/components/site/brand"
+import { PalmBackdrop, Stars } from "@/components/site/brand"
 import { CarouselButton } from "@/components/site/cta"
 import { testimonials } from "@/lib/site-config"
 
@@ -22,11 +22,7 @@ export function Testimonials() {
 
   return (
     <section className="relative isolate overflow-hidden bg-sand py-20 lg:py-24">
-      <PalmDecor className="absolute -bottom-20 -left-24 w-[300px] text-ink/[0.05]" />
-      <PalmDecor
-        flip
-        className="absolute -top-20 -right-24 w-[300px] text-ink/[0.05]"
-      />
+      <PalmBackdrop />
 
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
         <div className="text-center">

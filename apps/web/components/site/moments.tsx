@@ -5,6 +5,7 @@ import Image from "next/image"
 import { Camera } from "lucide-react"
 
 import { cn } from "@workspace/ui/lib/utils"
+import { PalmBackdrop } from "@/components/site/brand"
 import { CarouselButton, GoldButton } from "@/components/site/cta"
 import { moments, momentsHashtag, site } from "@/lib/site-config"
 
@@ -36,7 +37,9 @@ export function Moments() {
   }
 
   return (
-    <section className="bg-espresso py-16 lg:py-20">
+    <section className="relative isolate overflow-hidden bg-espresso py-16 lg:py-20">
+      <PalmBackdrop tone="dark" />
+
       <div className="mx-auto grid max-w-[1400px] gap-9 px-5 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-12 lg:px-10">
         <div>
           <h2 className="ch-display text-3xl text-[#f6ead6] sm:text-4xl">
@@ -50,7 +53,7 @@ export function Moments() {
           </p>
 
           <GoldButton
-            href={`mailto:hello@theclubhouseabuja.com?subject=${encodeURIComponent(
+            href={`mailto:${site.email}?subject=${encodeURIComponent(
               "My Clubhouse moment"
             )}`}
             className="mt-7"

@@ -2,6 +2,7 @@ import {
   FacebookIcon,
   InstagramIcon,
   Logo,
+  PalmBackdrop,
   TikTokIcon,
 } from "@/components/site/brand"
 import { navLinks, site } from "@/lib/site-config"
@@ -14,7 +15,9 @@ export function SiteFooter() {
   ]
 
   return (
-    <footer className="bg-espresso">
+    <footer className="relative isolate overflow-hidden bg-espresso">
+      <PalmBackdrop tone="dark" />
+
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-14 lg:grid-cols-[minmax(0,1fr)_auto_auto_minmax(0,1fr)] lg:gap-16 lg:px-10">
         <Logo className="w-[150px]" />
 
