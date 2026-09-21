@@ -1,4 +1,6 @@
 import Image from "next/image"
+
+import imgEventsWide from "@public/images/events-wide.jpg"
 import { ArrowRight } from "lucide-react"
 
 import { GoldButton } from "@/components/site/cta"
@@ -8,7 +10,7 @@ export function Events() {
   return (
     <section id="events" className="relative isolate overflow-hidden">
       <Image
-        src="/images/events-wide.jpg"
+        src={imgEventsWide}
         alt="A long banquet table set with florals and candles beside the pool"
         fill
         sizes="100vw"

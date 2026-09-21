@@ -1,4 +1,6 @@
 import Image from "next/image"
+
+import imgSwimPool from "@public/images/swim-pool.jpg"
 import { ArrowRight } from "lucide-react"
 
 import { GoldButton } from "@/components/site/cta"
@@ -8,7 +10,7 @@ export function Swim() {
   return (
     <section id="swim" className="relative isolate overflow-hidden">
       <Image
-        src="/images/swim-pool.jpg"
+        src={imgSwimPool}
         alt="The Clubhouse outdoor pool lit blue at night, with the restaurant, thatched bar and gym around it"
         fill
         sizes="100vw"

@@ -92,7 +92,7 @@ export function Moments() {
                   photo's own aspect ratio, so portrait and landscape shots sit
                   in the same row without either being cropped. */}
               {moments.map((moment, i) => (
-                <li key={moment.image} className="h-[210px] shrink-0 snap-start sm:h-[240px] lg:h-[280px]">
+                <li key={moment.image.src} className="h-[210px] shrink-0 snap-start sm:h-[240px] lg:h-[280px]">
                   <button
                     type="button"
                     onClick={() => setViewing(i)}

@@ -1,4 +1,6 @@
 import Image from "next/image"
+
+import imgHeroPoolside from "@public/images/hero-poolside.jpg"
 import { ArrowRight, MapPin } from "lucide-react"
 
 import { WhatsAppIcon } from "@/components/site/brand"
@@ -12,7 +14,7 @@ export function Hero() {
       className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden"
     >
       <Image
-        src="/images/hero-poolside.jpg"
+        src={imgHeroPoolside}
         alt="The Clubhouse poolside restaurant lit up at dusk, framed by palm trees"
         fill
         priority

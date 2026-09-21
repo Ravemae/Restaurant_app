@@ -1,4 +1,6 @@
 import Image from "next/image"
+
+import imgGymWide from "@public/images/gym-wide.jpg"
 import { ArrowRight, Check } from "lucide-react"
 
 import { GoldButton } from "@/components/site/cta"
@@ -9,7 +11,7 @@ export function Gym() {
     <section id="gym" className="grid lg:grid-cols-[1.15fr_1fr]">
       <div className="relative min-h-[300px] lg:min-h-[420px]">
         <Image
-          src="/images/gym-wide.jpg"
+          src={imgGymWide}
           alt="The Clubhouse gym floor with strength machines, free weights and mirrored walls"
           fill
           sizes="(max-width: 1024px) 100vw, 55vw"

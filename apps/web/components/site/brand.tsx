@@ -1,5 +1,10 @@
 import Image from "next/image"
 
+import imgLogoCream from "@public/brand/clubhouse-logo-cream.png"
+import imgLogoBrown from "@public/brand/clubhouse-logo-brown.png"
+import imgPalmMural from "@public/brand/palm-mural.jpg"
+import imgPalmMuralDark from "@public/brand/palm-mural-dark.jpg"
+
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
@@ -9,9 +14,9 @@ import { cn } from "@workspace/ui/lib/utils"
  */
 const wordmark = {
   /** Cream artwork — for dark bands and photography. */
-  light: "/images/brand/clubhouse-logo-cream.png",
+  light: imgLogoCream,
   /** Espresso artwork — for the cream sections. */
-  dark: "/images/brand/clubhouse-logo-brown.png",
+  dark: imgLogoBrown,
 } as const
 
 export function Logo({
@@ -43,8 +48,8 @@ export function Logo({
  * Purely decorative — hidden from assistive tech.
  */
 const mural = {
-  cream: "/images/brand/palm-mural.jpg",
-  dark: "/images/brand/palm-mural-dark.jpg",
+  cream: imgPalmMural,
+  dark: imgPalmMuralDark,
 } as const
 
 export function PalmBackdrop({
@@ -74,7 +79,7 @@ export function PalmBackdrop({
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: `url(${mural[tone]})`,
+          backgroundImage: `url(${mural[tone].src})`,
           backgroundSize: "cover",
           backgroundPosition: position,
           backgroundRepeat: "no-repeat",

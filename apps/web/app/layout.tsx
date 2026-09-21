@@ -4,6 +4,7 @@ import { Dancing_Script, Inter, Outfit } from "next/font/google"
 import "@workspace/ui/globals.css"
 import { cn } from "@workspace/ui/lib/utils"
 import { site } from "@/lib/site-config"
+import imgHeroPoolside from "@public/images/hero-poolside.jpg"
 
 // Display face for headings, nav and buttons.
 const fontDisplay = Outfit({
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
       "Dine. Unwind. Train. Celebrate. Restaurant, bar, pool and gym in Life Camp, Abuja.",
     locale: "en_NG",
     type: "website",
-    images: [{ url: "/images/hero-poolside.jpg", width: 1672, height: 941 }],
+    images: [{ url: imgHeroPoolside.src, width: imgHeroPoolside.width, height: imgHeroPoolside.height }],
   },
 }
 
