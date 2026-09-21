@@ -25,7 +25,7 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/45 to-black/15" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-black/85 to-transparent" />
 
-      <div className="mx-auto w-full max-w-[1400px] px-5 pt-32 pb-8 lg:px-10 lg:pb-10">
+      <div className="ch-container px-5 pt-28 pb-7 sm:pt-32 sm:pb-8 lg:px-10 lg:pb-10">
         <div className="max-w-2xl">
           <p className="ch-eyebrow text-gold-soft">{site.name}</p>
 
@@ -47,7 +47,7 @@ export function Hero() {
             Unforgettable moments.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
             <GoldButton href="#menu">
               Explore the menu
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
@@ -63,7 +63,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
+        <div className="mt-9 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/15 pt-5 sm:mt-12">
           <a
             href={site.mapsUrl}
             target="_blank"

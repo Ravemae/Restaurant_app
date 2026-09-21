@@ -8,6 +8,7 @@ import { Moments } from "@/components/site/moments"
 import { ScanMenu } from "@/components/site/scan-menu"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
+import { Swim } from "@/components/site/swim"
 import { TasteMenu } from "@/components/site/taste-menu"
 import { Testimonials } from "@/components/site/testimonials"
 
@@ -22,6 +23,7 @@ export default function HomePage() {
         <ScanMenu />
         <Moments />
         <Testimonials />
+        <Swim />
         <Gym />
         <Events />
         <FindUs />

@@ -8,13 +8,13 @@ export function FindUs() {
   return (
     <section
       id="contact"
-      className="relative isolate overflow-hidden bg-sand-light py-16 lg:py-20"
+      className="ch-section-y-sm relative isolate overflow-hidden bg-sand-light"
     >
       <PalmBackdrop />
 
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-5 lg:grid-cols-3 lg:gap-10 lg:px-10">
+      <div className="ch-container grid gap-10 px-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10 lg:px-10">
         <div>
-          <h2 className="ch-display text-2xl text-ink">
+          <h2 className="ch-display ch-fs-md text-ink">
             Find us at
             <br />
             The Clubhouse

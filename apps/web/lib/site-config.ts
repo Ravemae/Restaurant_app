@@ -133,17 +133,20 @@ export type MenuItem = {
   image: string | null
 }
 
-// Ordered so the photographed items alternate with the ones still awaiting a
-// photo — the row reads evenly instead of front-loading the placeholders.
+// The reel carries a single item still awaiting a photo, kept near the
+// front so its placeholder reads as a gap being filled rather than a hole.
+// Prices follow the April 2026 printed menu.
 export const menuHighlights: MenuItem[] = [
   { name: "Imported Steak", price: 47500, category: "Kitchen", image: "/images/menu-steak.jpg" },
   { name: "The Clubhouse Burger", price: 19000, category: "Kitchen", image: null },
+  { name: "Fish Fingers", price: 8500, category: "Kitchen", image: "/images/menu-fish-fingers.jpg" },
+  { name: "BBQ Wings", price: 12500, category: "Kitchen", image: "/images/menu-chicken-wings.jpg" },
   { name: "Jolly Rancher", price: 13000, category: "Bar", image: "/images/menu-cocktail-red.jpg" },
-  { name: "Grilled Salmon", price: 45000, category: "Kitchen", image: null },
+  { name: "Pan-Fried Steak", price: 19000, category: "Kitchen", image: "/images/menu-pan-fried-steak.jpg" },
   { name: "Mojito", price: 12000, category: "Bar", image: "/images/menu-mojito.jpg" },
-  { name: "Mixed Grill", price: 22500, category: "Kitchen", image: null },
-  { name: "Tequila Sunrise", price: 12000, category: "Bar", image: "/images/menu-cocktail-gold.jpg" },
-  { name: "Pepperoni Pizza", price: 21000, category: "Kitchen", image: null },
+  { name: "Black Russian", price: 12000, category: "Bar", image: "/images/menu-black-russian.jpg" },
+  { name: "Chicken Escalope", price: 21000, category: "Kitchen", image: "/images/menu-chicken-escalope.jpg" },
+  { name: "Tequila Sunrise", price: 12000, category: "Bar", image: "/images/menu-tequila-sunrise.jpg" },
 ]
 
 export const formatNaira = (value: number) => `₦${value.toLocaleString("en-NG")}`
@@ -161,12 +164,25 @@ export const scanSteps = ["Scan", "Browse", "Choose", "Enjoy"]
 /*  Good People. Great Moments.                                                */
 /* -------------------------------------------------------------------------- */
 
-export const moments = [
-  { image: "/images/moment-1.jpg", alt: "Guests sharing dinner by the poolside at night" },
-  { image: "/images/moment-2.jpg", alt: "The lit pool framed by palm trees after sunset" },
-  { image: "/images/moment-3.jpg", alt: "A long banquet table dressed for a celebration" },
-  { image: "/images/moment-4.jpg", alt: "Signature cocktails lined up along the bar" },
-  { image: "/images/moment-5.jpg", alt: "The terrace restaurant glowing under warm lights" },
+export type Moment = {
+  image: string
+  alt: string
+  /**
+   * The photo's own aspect ratio. Every tile on the wall is the same height
+   * and takes its width from this, so guest photos run at their natural shape
+   * — portrait or landscape — instead of being cropped to fit.
+   */
+  aspect: string
+}
+
+export const moments: Moment[] = [
+  { image: "/images/moment-1.jpg", alt: "Guests sharing dinner by the poolside at night", aspect: "4 / 3" },
+  { image: "/images/moment-guest-dining.jpg", alt: "A guest smiling over tacos, rice and cocktails under the thatched roof", aspect: "962 / 1634" },
+  { image: "/images/moment-2.jpg", alt: "The lit pool framed by palm trees after sunset", aspect: "4 / 3" },
+  { image: "/images/moment-3.jpg", alt: "A long banquet table dressed for a celebration", aspect: "4 / 3" },
+  { image: "/images/moment-4.jpg", alt: "Signature cocktails lined up along the bar", aspect: "4 / 3" },
+  { image: "/images/moment-5.jpg", alt: "The terrace restaurant glowing under warm lights", aspect: "4 / 3" },
+  { image: "/images/moment-6.jpg", alt: "A guest sipping a chilled lemonade on the terrace", aspect: "457 / 797" },
 ]
 
 export const momentsHashtag = "#TheClubhouseMoments"
@@ -211,6 +227,17 @@ export const gymFeatures = [
   "Cardio & strength training",
   "Friendly environment",
   "Membership options",
+]
+
+/* -------------------------------------------------------------------------- */
+/*  Swim                                                                       */
+/* -------------------------------------------------------------------------- */
+
+export const swimFeatures = [
+  "Outdoor pool",
+  "Poolside dining",
+  "Sun loungers",
+  "Lit after dark",
 ]
 
 export const eventTypes = [

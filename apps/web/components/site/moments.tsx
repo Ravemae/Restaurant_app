@@ -7,12 +7,15 @@ import { Camera } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 import { PalmBackdrop } from "@/components/site/brand"
 import { CarouselButton, GoldButton } from "@/components/site/cta"
+import { Lightbox } from "@/components/site/lightbox"
 import { moments, momentsHashtag, site } from "@/lib/site-config"
 
 export function Moments() {
   const scroller = useRef<HTMLUListElement>(null)
   const [page, setPage] = useState(0)
   const [pages, setPages] = useState(1)
+  // Index of the photo open in the lightbox; null while it is closed.
+  const [viewing, setViewing] = useState<number | null>(null)
 
   const sync = useCallback(() => {
     const el = scroller.current
@@ -37,12 +40,12 @@ export function Moments() {
   }
 
   return (
-    <section className="relative isolate overflow-hidden bg-espresso py-16 lg:py-20">
+    <section className="ch-section-y-sm relative isolate overflow-hidden bg-espresso">
       <PalmBackdrop tone="dark" />
 
-      <div className="mx-auto grid max-w-[1400px] gap-9 px-5 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-12 lg:px-10">
+      <div className="ch-container grid gap-9 px-5 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-12 lg:px-10">
         <div>
-          <h2 className="ch-display text-3xl text-[#f6ead6] sm:text-4xl">
+          <h2 className="ch-display ch-fs-lg text-[#f6ead6]">
             Good People.
             <br />
             Great Moments.
@@ -67,7 +70,7 @@ export function Moments() {
           </p>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <div className="mb-3 flex items-center justify-end">
             <a
               href={site.social.instagram}
@@ -85,20 +88,26 @@ export function Moments() {
               onScroll={sync}
               className="ch-no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto"
             >
-              {moments.map((moment) => (
-                <li
-                  key={moment.image}
-                  className="w-[68vw] shrink-0 snap-start sm:w-[42vw] lg:w-[calc((100%-0.625rem*2)/3)]"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+              {/* Every tile is the same height and takes its width from the
+                  photo's own aspect ratio, so portrait and landscape shots sit
+                  in the same row without either being cropped. */}
+              {moments.map((moment, i) => (
+                <li key={moment.image} className="h-[210px] shrink-0 snap-start sm:h-[240px] lg:h-[280px]">
+                  <button
+                    type="button"
+                    onClick={() => setViewing(i)}
+                    aria-label={`View photo: ${moment.alt}`}
+                    className="group relative h-full cursor-zoom-in overflow-hidden rounded-lg focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
+                    style={{ aspectRatio: moment.aspect }}
+                  >
                     <Image
                       src={moment.image}
                       alt={moment.alt}
                       fill
-                      sizes="(max-width: 640px) 68vw, (max-width: 1024px) 42vw, 30vw"
-                      className="object-cover transition-transform duration-700 hover:scale-105"
+                      sizes="(max-width: 640px) 70vw, 400px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                  </div>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -131,6 +140,13 @@ export function Moments() {
           </div>
         </div>
       </div>
+
+      <Lightbox
+        items={moments}
+        index={viewing}
+        onClose={() => setViewing(null)}
+        onIndexChange={setViewing}
+      />
     </section>
   )
 }

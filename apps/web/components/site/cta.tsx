@@ -108,7 +108,7 @@ export function SectionHeading({
       <h2
         id={id}
         className={cn(
-          "ch-display text-3xl sm:text-4xl lg:text-[2.75rem]",
+          "ch-display ch-fs-lg",
           tone === "dark" ? "text-ink" : "text-[#f6ead6]"
         )}
       >
@@ -134,7 +134,7 @@ export function CarouselButton({
       aria-label={direction === "prev" ? "Previous" : "Next"}
       {...props}
       className={cn(
-        "grid size-9 shrink-0 place-items-center rounded-full transition-all",
+        "grid size-11 shrink-0 place-items-center rounded-full transition-all sm:size-9",
         "focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none",
         "disabled:pointer-events-none disabled:opacity-30",
         tone === "dark"

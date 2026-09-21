@@ -3,6 +3,7 @@ import Image from "next/image"
 import { cn } from "@workspace/ui/lib/utils"
 import { PalmBackdrop } from "@/components/site/brand"
 import { ArrowLink, SectionHeading } from "@/components/site/cta"
+import { Marquee } from "@/components/site/marquee"
 import { experiences } from "@/lib/site-config"
 
 /**
@@ -15,11 +16,11 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="relative isolate overflow-hidden bg-sand py-20 lg:py-24"
+      className="ch-section-y relative isolate overflow-hidden bg-sand"
     >
       <PalmBackdrop />
 
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-14 lg:px-10">
+      <div className="ch-container grid gap-10 px-5 sm:gap-12 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-14 lg:px-10">
         <div className="lg:pt-4">
           <SectionHeading
             eyebrow="More than a restaurant"
@@ -46,70 +47,72 @@ export function Experience() {
           </ArrowLink>
         </div>
 
-        {/* Horizontal scroll on small screens, staggered grid from lg up. */}
-        <ul className="ch-no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
-          {experiences.map((card, i) => (
-            <li
-              key={card.title}
+        {/* The row drifts sideways on its own and bleeds off both edges, so it
+            reads as a continuous strip rather than a row that ran out of room.
+            Hovering pauses it; a tap-and-hold does the same on touch. */}
+        <Marquee
+          items={experiences}
+          itemKey={(card) => card.title}
+          seconds={46}
+          className="min-w-0 -mx-5 lg:-mr-10 lg:ml-0"
+          itemClassName={(i) =>
+            cn("w-[72vw] max-w-[320px] sm:w-[44vw] lg:w-[260px]", offsets[i])
+          }
+        >
+          {(card) => (
+            <article
               className={cn(
-                "w-[62vw] shrink-0 snap-start sm:w-[38vw] lg:w-auto",
-                offsets[i]
+                "group relative h-[320px] overflow-hidden rounded-xl sm:h-[340px] lg:h-[370px]",
+                "shadow-[0_18px_40px_-24px_rgba(27,20,12,0.6)]",
+                card.tone === "cream" && "bg-card ring-1 ring-ink/10"
               )}
             >
-              <article
-                className={cn(
-                  "group relative h-[330px] overflow-hidden rounded-xl lg:h-[370px]",
-                  "shadow-[0_18px_40px_-24px_rgba(27,20,12,0.6)]",
-                  card.tone === "cream" && "bg-card ring-1 ring-ink/10"
-                )}
-              >
-                {card.tone === "photo" ? (
-                  <>
+              {card.tone === "photo" ? (
+                <>
+                  <Image
+                    src={card.image}
+                    alt={`${card.title} at The Clubhouse`}
+                    fill
+                    sizes="(max-width: 1024px) 72vw, 260px"
+                    style={{ objectPosition: card.focus }}
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <h3 className="ch-display text-xl text-white">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1.5 text-[0.78rem] leading-snug text-white/80">
+                      {card.description}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* The events card keeps a photo up top and a cream footer,
+                      matching the odd-one-out treatment in the brand mockup. */}
+                  <div className="relative h-[58%]">
                     <Image
                       src={card.image}
                       alt={`${card.title} at The Clubhouse`}
                       fill
-                      sizes="(max-width: 1024px) 62vw, 18vw"
-                      style={{ objectPosition: card.focus }}
+                      sizes="(max-width: 1024px) 72vw, 260px"
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-4">
-                      <h3 className="ch-display text-xl text-white">
-                        {card.title}
-                      </h3>
-                      <p className="mt-1.5 text-[0.78rem] leading-snug text-white/80">
-                        {card.description}
-                      </p>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    {/* The events card keeps a photo up top and a cream footer,
-                        matching the odd-one-out treatment in the brand mockup. */}
-                    <div className="relative h-[58%]">
-                      <Image
-                        src={card.image}
-                        alt={`${card.title} at The Clubhouse`}
-                        fill
-                        sizes="(max-width: 1024px) 62vw, 18vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-                      />
-                    </div>
-                    <div className="p-4">
-                      <h3 className="ch-display text-xl text-ink">
-                        {card.title}
-                      </h3>
-                      <p className="mt-1.5 text-[0.78rem] leading-snug text-ink-soft">
-                        {card.description}
-                      </p>
-                    </div>
-                  </>
-                )}
-              </article>
-            </li>
-          ))}
-        </ul>
+                  </div>
+                  <div className="p-4">
+                    <h3 className="ch-display text-xl text-ink">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1.5 text-[0.78rem] leading-snug text-ink-soft">
+                      {card.description}
+                    </p>
+                  </div>
+                </>
+              )}
+            </article>
+          )}
+        </Marquee>
       </div>
     </section>
   )

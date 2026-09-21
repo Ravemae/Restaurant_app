@@ -18,7 +18,7 @@ export function SiteFooter() {
     <footer className="relative isolate overflow-hidden bg-espresso">
       <PalmBackdrop tone="dark" />
 
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-14 lg:grid-cols-[minmax(0,1fr)_auto_auto_minmax(0,1fr)] lg:gap-16 lg:px-10">
+      <div className="ch-container grid gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_auto_auto_minmax(0,1fr)] lg:gap-16 lg:px-10">
         <Logo className="w-[150px]" />
 
         <nav aria-label="Footer">
@@ -56,13 +56,13 @@ export function SiteFooter() {
           <p className="mt-4 text-[0.82rem] text-sand/60">{site.social.handle}</p>
         </div>
 
-        <p className="font-script text-3xl text-gold-soft/85 lg:self-center lg:text-right">
+        <p className="font-script text-[1.7rem] text-gold-soft/85 sm:text-3xl lg:self-center lg:text-right">
           {site.tagline}
         </p>
       </div>
 
       <div className="border-t border-bark-soft">
-        <div className="mx-auto flex max-w-[1400px] flex-col gap-2 px-5 py-4 text-[0.7rem] text-sand/45 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+        <div className="ch-container flex flex-col gap-2 px-5 py-4 text-[0.7rem] text-sand/45 sm:flex-row sm:items-center sm:justify-between lg:px-10">
           <p>
             &copy; {new Date().getFullYear()} {site.name}. All Rights Reserved.
           </p>

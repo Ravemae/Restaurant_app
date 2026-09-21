@@ -16,20 +16,24 @@ export function Events() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-espresso/95 via-espresso/80 to-espresso/45" />
 
-      <div className="mx-auto max-w-[1400px] px-5 py-16 lg:px-10 lg:py-20">
+      <div className="ch-container px-5 py-14 sm:py-16 lg:px-10 lg:py-20">
         <div className="max-w-lg">
-          <h2 className="ch-display text-3xl text-[#f6ead6] sm:text-4xl">
+          <h2 className="ch-display ch-fs-lg text-[#f6ead6]">
             Host your next event
           </h2>
 
           <ul className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-            {eventTypes.map((type, i) => (
+            {eventTypes.map((type, i, list) => (
               <li
                 key={type}
                 className="flex items-center gap-3 text-[0.72rem] tracking-[0.12em] text-gold-soft uppercase"
               >
-                {i > 0 && <span aria-hidden className="text-gold/50">&bull;</span>}
                 {type}
+                {/* Separator trails its own item, so a wrapped line never
+                    begins with a stray bullet. */}
+                {i < list.length - 1 && (
+                  <span aria-hidden className="text-gold/50">&bull;</span>
+                )}
               </li>
             ))}
           </ul>

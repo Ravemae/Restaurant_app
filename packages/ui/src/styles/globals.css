@@ -231,3 +231,183 @@
         scroll-margin-top: 4.5rem;
     }
 }
+
+@layer components {
+    /* ---- Fluid scaling -------------------------------------------------
+       These interpolate continuously with the viewport instead of stepping
+       at breakpoints, so the page keeps its proportions while a window is
+       dragged between minimised and maximised. */
+
+    /* Vertical rhythm for full-width bands. */
+    .ch-section-y {
+        padding-block: clamp(3.25rem, 5.5vw, 6rem);
+    }
+    .ch-section-y-sm {
+        padding-block: clamp(2.75rem, 4.2vw, 5rem);
+    }
+
+    /* Display sizes, largest to smallest. */
+    .ch-fs-xl {
+        font-size: clamp(2.5rem, 6.4vw, 5.5rem);
+    }
+    .ch-fs-lg {
+        font-size: clamp(1.85rem, 3.1vw, 2.85rem);
+    }
+    .ch-fs-md {
+        font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+    }
+    .ch-fs-sm {
+        font-size: clamp(1.4rem, 1.9vw, 1.75rem);
+    }
+
+    /* Page gutter + measure. Grows a little on very wide monitors so the
+       content does not strand itself in the middle of the screen. */
+    .ch-container {
+        margin-inline: auto;
+        width: 100%;
+        max-width: 1400px;
+    }
+    @media (min-width: 1700px) {
+        .ch-container {
+            max-width: 1560px;
+        }
+    }
+}
+
+@layer components {
+    /* ---- Continuous side-scroll (marquee) ------------------------------
+       Used by the "A Complete Experience" cards. The track holds two
+       identical copies of the list, so sliding it left by exactly half its
+       width lands back on a pixel-identical frame and the loop is seamless.
+       Items carry their own trailing margin instead of a flex `gap`, which
+       keeps that half-width a whole number of card+gap steps. */
+    .ch-marquee {
+        overflow: hidden;
+        /* Soften both ends so cards enter and leave instead of being cut. */
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent,
+            #000 clamp(1rem, 5vw, 4rem),
+            #000 calc(100% - clamp(1rem, 5vw, 4rem)),
+            transparent
+        );
+        mask-image: linear-gradient(
+            to right,
+            transparent,
+            #000 clamp(1rem, 5vw, 4rem),
+            #000 calc(100% - clamp(1rem, 5vw, 4rem)),
+            transparent
+        );
+    }
+    .ch-marquee-track {
+        display: flex;
+        align-items: flex-start;
+        width: max-content;
+        animation: ch-marquee var(--ch-marquee-duration, 45s) linear infinite;
+    }
+    .ch-marquee-item {
+        margin-inline-end: var(--ch-marquee-gap, 0.875rem);
+    }
+    /* Let people stop the row to read a card. `data-paused` is how touch
+       does it, since a finger has no hover. */
+    .ch-marquee:hover .ch-marquee-track,
+    .ch-marquee:focus-within .ch-marquee-track,
+    .ch-marquee[data-paused="true"] .ch-marquee-track {
+        animation-play-state: paused;
+    }
+
+    /* A marquee on phones that becomes an arrow-driven scroller from lg up:
+       the animation stops, the duplicate pass disappears and the box turns
+       into a scroll container. Used by the menu highlights, where a phone has
+       no arrows to press but a desktop does. */
+    @media (min-width: 1024px) {
+        .ch-marquee-scroll-lg {
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+        .ch-marquee-scroll-lg::-webkit-scrollbar {
+            display: none;
+        }
+        .ch-marquee-scroll-lg .ch-marquee-track {
+            animation: none;
+            /* Spacing moves from per-item margins to a real gap, so the last
+               card leaves no trailing space for the scroll to run into. */
+            gap: var(--ch-marquee-gap, 0.875rem);
+        }
+        .ch-marquee-scroll-lg .ch-marquee-item {
+            margin-inline-end: 0;
+        }
+        .ch-marquee-scroll-lg .ch-marquee-clone {
+            display: none;
+        }
+    }
+
+    @keyframes ch-marquee {
+        to {
+            transform: translate3d(-50%, 0, 0);
+        }
+    }
+
+    /* ---- Sliding track (reviews) ---------------------------------------
+       One step moves the track by a single card, whatever the breakpoint:
+       cards are 100%/--ch-per wide, so the shift is -100%/--ch-per per index. */
+    .ch-slider-track {
+        --ch-per: 1;
+        display: flex;
+        transform: translate3d(calc(var(--ch-i, 0) * -100% / var(--ch-per)), 0, 0);
+        transition: transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .ch-slider-item {
+        width: calc(100% / var(--ch-per));
+        flex: 0 0 auto;
+    }
+    /* Set while the track snaps back from the duplicate copy to the original. */
+    .ch-slider-track[data-animate="false"] {
+        transition: none;
+    }
+    @media (min-width: 640px) {
+        .ch-slider-track {
+            --ch-per: 2;
+        }
+    }
+    @media (min-width: 1024px) {
+        .ch-slider-track {
+            --ch-per: 3;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* No automatic motion — the row becomes an ordinary swipeable strip. */
+    .ch-marquee {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .ch-marquee::-webkit-scrollbar {
+        display: none;
+    }
+    .ch-marquee-track {
+        animation: none;
+    }
+    .ch-marquee-clone {
+        display: none;
+    }
+    .ch-slider-track {
+        transition: none;
+    }
+}
+
+@layer base {
+    html {
+        /* Stop iOS inflating body copy in landscape. */
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        /* Safety net: nothing may push the page sideways on a phone. `clip`
+           rather than `hidden` so it does not become a scroll container. */
+        overflow-x: clip;
+    }
+}

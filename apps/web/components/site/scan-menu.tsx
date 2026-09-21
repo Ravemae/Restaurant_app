@@ -16,20 +16,20 @@ export async function ScanMenu() {
   })
 
   return (
-    <section className="relative isolate overflow-hidden bg-cocoa py-16 lg:py-20">
+    <section className="ch-section-y-sm relative isolate overflow-hidden bg-cocoa">
       <PalmBackdrop tone="dark" />
 
-      <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 lg:grid-cols-3 lg:gap-8 lg:px-10">
+      <div className="ch-container grid items-center gap-10 px-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 lg:px-10">
         <div>
           <p className="ch-eyebrow text-gold-soft">Your menu.</p>
-          <h2 className="ch-display mt-2 text-3xl text-[#f6ead6] sm:text-4xl">
+          <h2 className="ch-display ch-fs-lg mt-2 text-[#f6ead6]">
             One scan away.
           </h2>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-sand/60">
             No bulky menus. No searching. Just scan and explore.
           </p>
 
-          <ol className="mt-8 flex items-start gap-6">
+          <ol className="mt-8 flex flex-wrap items-start gap-x-5 gap-y-4 sm:gap-x-6">
             {scanSteps.map((label, i) => {
               const Icon = stepIcons[i]!
               return (
@@ -53,7 +53,7 @@ export async function ScanMenu() {
             aria-label="Open The Clubhouse digital menu"
           >
             <div
-              className="size-[168px] [&>svg]:size-full"
+              className="size-[150px] [&>svg]:size-full sm:size-[168px]"
               // qrcode emits a self-contained, static SVG string.
               dangerouslySetInnerHTML={{ __html: qrSvg }}
             />
@@ -65,7 +65,7 @@ export async function ScanMenu() {
           </p>
         </div>
 
-        <p className="font-script text-3xl leading-tight text-gold-soft/90 lg:text-right lg:text-[2.1rem]">
+        <p className="font-script text-[1.7rem] leading-tight text-gold-soft/90 sm:text-3xl lg:text-right lg:text-[2.1rem]">
           &ldquo;Good Food
           <br />
           Brings People Together&rdquo;
