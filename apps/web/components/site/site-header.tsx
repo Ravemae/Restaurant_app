@@ -45,7 +45,7 @@ export function SiteHeader() {
     >
       <div
         className={cn(
-          "mx-auto flex items-center justify-between gap-fib-2u py-fib-1u",
+          "mx-auto flex items-center justify-between gap-fib-2u py-fib-1u lg:grid lg:grid-cols-[1fr_auto_1fr]",
           overDarkHero
             ? "max-w-[1360px] px-fib-3u lg:px-fib-5u"
             : "max-w-[1360px] px-fib-2u lg:px-fib-3u"
@@ -54,7 +54,7 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={`${site.name} — home`}
-          className="inline-flex min-h-11 shrink-0 items-center focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+          className="inline-flex min-h-11 shrink-0 items-center justify-self-start focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
         >
           <Logo
             tone={overDarkHero ? "light" : "dark"}
@@ -64,7 +64,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Main"
-          className="hidden items-center gap-fib-3u lg:flex"
+          className="hidden items-center gap-fib-3u justify-self-center lg:flex"
         >
           {navLinks.map((link) => (
             <Link
@@ -82,7 +82,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-fib-1u">
+        <div className="flex items-center gap-fib-1u justify-self-end">
           <Link
             href="/menu"
             aria-label="Search menu"
