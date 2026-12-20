@@ -1,0 +1,44 @@
+{
+  "name": "@workspace/db",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx src/seed/index.ts",
+    "db:studio": "drizzle-kit studio",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-auth": "1.7.31",
+    "drizzle-orm": "0.45.2",
+    "postgres": "3.4.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@workspace/eslint-config": "*",
+    "@workspace/typescript-config": "*",
+    "drizzle-kit": "0.31.10",
+    "eslint": "^9",
+    "typescript": "^5",
+    "vitest": "3.2.7"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./admin/operations": "./src/admin/operations.ts",
+    "./auth/accounts": "./src/auth/accounts.ts",
+    "./auth/order-token": "./src/auth/order-token.ts",
+    "./commerce/order-machine": "./src/commerce/order-machine.ts",
+    "./commerce/orders": "./src/commerce/orders.ts",
+    "./commerce/payments": "./src/commerce/payments.ts",
+    "./commerce/pricing": "./src/commerce/pricing.ts",
+    "./env": "./src/env.ts",
+    "./queries/menu": "./src/queries/menu.ts",
+    "./schema": "./src/schema/index.ts"
+  }
+}

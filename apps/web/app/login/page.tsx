@@ -1,0 +1,42 @@
+import type { Metadata } from "next"
+import { redirect } from "next/navigation"
+
+import { AuthForm } from "@/components/auth/auth-form"
+import { SiteFooter } from "@/components/site/site-footer"
+import { SiteHeader } from "@/components/site/site-header"
+import { isGoogleAuthEnabled } from "@/lib/auth"
+import { getCurrentSession, sanitizeNextPath } from "@/lib/auth-guards"
+
+export const dynamic = "force-dynamic"
+
+export const metadata: Metadata = {
+  title: "Sign in",
+  robots: { index: false, follow: false },
+}
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>
+}) {
+  const { next } = await searchParams
+  const safeNext = sanitizeNextPath(next, "/account")
+  const session = await getCurrentSession()
+  if (session?.user) {
+    redirect(safeNext)
+  }
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto flex min-h-[70svh] max-w-[1440px] items-center justify-center px-fib-2u py-fib-8u lg:px-fib-3u">
+        <AuthForm
+          mode="login"
+          nextPath={safeNext}
+          googleEnabled={isGoogleAuthEnabled}
+        />
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

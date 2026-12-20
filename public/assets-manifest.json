@@ -1,0 +1,306 @@
+[
+  {
+    "slug": "01-the-spread",
+    "file": "/hero/01-the-spread.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 231062,
+    "hasAlpha": true,
+    "maxBytes": 250000,
+    "alt": "Top view of a wooden table with party jollof rice, egusi soup, pounded yam, suya, fried plantain, moi moi, puff puff, and chapman",
+    "usedIn": [
+      "hero-1"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "01-the-spread-mobile",
+    "file": "/hero/01-the-spread-mobile.webp",
+    "width": 1500,
+    "height": 1200,
+    "bytes": 140050,
+    "hasAlpha": true,
+    "maxBytes": 150000,
+    "alt": "Top view of a wooden table with party jollof rice, egusi soup, pounded yam, suya, fried plantain, moi moi, puff puff, and chapman",
+    "usedIn": [
+      "hero-1"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "02-rice-and-grains",
+    "file": "/hero/02-rice-and-grains.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 238624,
+    "hasAlpha": true,
+    "maxBytes": 250000,
+    "alt": "Top view of party jollof rice, fried rice, plantain rice, ofada rice with ayamase, fried plantain, and coleslaw",
+    "usedIn": [
+      "hero-2"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "02-rice-and-grains-mobile",
+    "file": "/hero/02-rice-and-grains-mobile.webp",
+    "width": 1500,
+    "height": 1200,
+    "bytes": 141192,
+    "hasAlpha": true,
+    "maxBytes": 150000,
+    "alt": "Top view of party jollof rice, fried rice, plantain rice, ofada rice with ayamase, fried plantain, and coleslaw",
+    "usedIn": [
+      "hero-2"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "03-swallows-and-soups",
+    "file": "/hero/03-swallows-and-soups.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 192620,
+    "hasAlpha": true,
+    "maxBytes": 250000,
+    "alt": "Top view of pounded yam, eba, and amala beside bowls of egusi, ogbono, okro, and efo riro soups",
+    "usedIn": [
+      "hero-3"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "03-swallows-and-soups-mobile",
+    "file": "/hero/03-swallows-and-soups-mobile.webp",
+    "width": 1500,
+    "height": 1200,
+    "bytes": 142576,
+    "hasAlpha": true,
+    "maxBytes": 150000,
+    "alt": "Top view of pounded yam, eba, and amala beside bowls of egusi, ogbono, okro, and efo riro soups",
+    "usedIn": [
+      "hero-3"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "04-grills-and-suya",
+    "file": "/hero/04-grills-and-suya.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 223292,
+    "hasAlpha": true,
+    "maxBytes": 250000,
+    "alt": "Top view of beef suya skewers, nkwobi, kebabs, kilishi, roasted yam, and bole on a banana-leaf slate board",
+    "usedIn": [
+      "hero-4"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "04-grills-and-suya-mobile",
+    "file": "/hero/04-grills-and-suya-mobile.webp",
+    "width": 1500,
+    "height": 1200,
+    "bytes": 139092,
+    "hasAlpha": true,
+    "maxBytes": 150000,
+    "alt": "Top view of beef suya skewers, nkwobi, kebabs, kilishi, roasted yam, and bole on a banana-leaf slate board",
+    "usedIn": [
+      "hero-4"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "05-small-chops",
+    "file": "/hero/05-small-chops.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 191564,
+    "hasAlpha": true,
+    "maxBytes": 250000,
+    "alt": "Top view of puff puff, akara, samosas, spring rolls, meat pies, and moi moi with dipping sauces",
+    "usedIn": [
+      "hero-5"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "05-small-chops-mobile",
+    "file": "/hero/05-small-chops-mobile.webp",
+    "width": 1500,
+    "height": 1200,
+    "bytes": 138896,
+    "hasAlpha": true,
+    "maxBytes": 150000,
+    "alt": "Top view of puff puff, akara, samosas, spring rolls, meat pies, and moi moi with dipping sauces",
+    "usedIn": [
+      "hero-5"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "06-drinks-and-sweets",
+    "file": "/hero/06-drinks-and-sweets.webp",
+    "width": 2400,
+    "height": 1500,
+    "bytes": 192322,
+    "hasAlpha": true,
+    "maxBytes": 250000,
+    "alt": "Top view of zobo, chapman, kunu, palm wine in a calabash, banana cake, fruit salad, and coconut candy",
+    "usedIn": [
+      "hero-6"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "06-drinks-and-sweets-mobile",
+    "file": "/hero/06-drinks-and-sweets-mobile.webp",
+    "width": 1500,
+    "height": 1200,
+    "bytes": 143216,
+    "hasAlpha": true,
+    "maxBytes": 150000,
+    "alt": "Top view of zobo, chapman, kunu, palm wine in a calabash, banana cake, fruit salad, and coconut candy",
+    "usedIn": [
+      "hero-6"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "top-pick-jollof-chicken",
+    "file": "/dishes/topdown/top-pick-jollof-chicken.webp",
+    "width": 1600,
+    "height": 1600,
+    "bytes": 161444,
+    "hasAlpha": true,
+    "maxBytes": 200000,
+    "alt": "Top view of smoky party jollof rice with glazed grilled chicken thigh, fried plantain, and coleslaw",
+    "usedIn": [
+      "top-pick"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "jollof-rice",
+    "file": "/dishes/topdown/jollof-rice.webp",
+    "width": 1000,
+    "height": 1000,
+    "bytes": 89656,
+    "hasAlpha": true,
+    "maxBytes": 90000,
+    "alt": "Top view of party jollof rice garnished with sliced onion and tomato on a white plate",
+    "usedIn": [
+      "categories",
+      "menu-preview",
+      "hero-1"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "amala-ogbono",
+    "file": "/dishes/topdown/amala-ogbono.webp",
+    "width": 1000,
+    "height": 1000,
+    "bytes": 73582,
+    "hasAlpha": true,
+    "maxBytes": 90000,
+    "alt": "Top view of dark amala mound with ogbono soup and beef in a deep bowl",
+    "usedIn": [
+      "categories",
+      "menu-preview",
+      "hero-3"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "moi-moi",
+    "file": "/dishes/topdown/moi-moi.webp",
+    "width": 1000,
+    "height": 1000,
+    "bytes": 57944,
+    "hasAlpha": true,
+    "maxBytes": 90000,
+    "alt": "Top view of two wedges of steamed moi moi with boiled egg on a banana leaf",
+    "usedIn": [
+      "categories",
+      "menu-preview",
+      "hero-5"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "fried-plantain",
+    "file": "/dishes/topdown/fried-plantain.webp",
+    "width": 1000,
+    "height": 1000,
+    "bytes": 83284,
+    "hasAlpha": true,
+    "maxBytes": 90000,
+    "alt": "Top view of glossy fried ripe plantain slices on a white plate",
+    "usedIn": [
+      "categories",
+      "menu-preview",
+      "hero-2"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "efo-riro",
+    "file": "/dishes/topdown/efo-riro.webp",
+    "width": 1000,
+    "height": 1000,
+    "bytes": 88514,
+    "hasAlpha": true,
+    "maxBytes": 90000,
+    "alt": "Top view of rich efo riro vegetable stew with assorted meats in a white bowl",
+    "usedIn": [
+      "categories",
+      "menu-preview",
+      "hero-3"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "scotch-bonnet",
+    "file": "/ingredients/scotch-bonnet.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 11650,
+    "hasAlpha": true,
+    "maxBytes": 30000,
+    "alt": "",
+    "usedIn": [
+      "hero-floating"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "plum-tomato-half",
+    "file": "/ingredients/plum-tomato-half.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 18200,
+    "hasAlpha": true,
+    "maxBytes": 30000,
+    "alt": "",
+    "usedIn": [
+      "hero-floating"
+    ],
+    "authenticityChecked": true
+  },
+  {
+    "slug": "garlic-bulb",
+    "file": "/ingredients/garlic-bulb.webp",
+    "width": 600,
+    "height": 600,
+    "bytes": 12268,
+    "hasAlpha": true,
+    "maxBytes": 30000,
+    "alt": "",
+    "usedIn": [
+      "hero-floating"
+    ],
+    "authenticityChecked": true
+  }
+]
