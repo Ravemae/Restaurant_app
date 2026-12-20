@@ -82,6 +82,7 @@ export function TopPickSection({
   const { addItem } = useCart()
   const [index, setIndex] = React.useState(0)
   const [paused, setPaused] = React.useState(false)
+  const touchStartX = React.useRef<number | null>(null)
 
   const slides = React.useMemo(() => {
     const source = topDishes.length > 0 ? topDishes : topDish ? [topDish] : []
@@ -129,14 +130,28 @@ export function TopPickSection({
             onMouseLeave={() => setPaused(false)}
             onFocusCapture={() => setPaused(true)}
             onBlurCapture={() => setPaused(false)}
-            className="col-span-5 flex flex-col justify-between rounded-lg border border-line/70 bg-sun-50 p-fib-3u shadow-card md:col-span-8 lg:col-span-8 lg:p-fib-5u dark:border-green-700/40 dark:bg-card"
+            onTouchStart={(e) => {
+              touchStartX.current = e.touches[0]?.clientX ?? null
+              setPaused(true)
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartX.current !== null) {
+                const dx =
+                  (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current
+                if (dx > 40) prev()
+                if (dx < -40) next()
+                touchStartX.current = null
+              }
+              setPaused(false)
+            }}
+            className="col-span-5 flex flex-col justify-between rounded-lg border border-line/70 bg-sun-50 p-fib-2u shadow-card sm:p-fib-3u md:col-span-8 lg:col-span-8 lg:p-fib-5u dark:border-green-700/40 dark:bg-card"
           >
-            <div className="flex flex-wrap items-start justify-between gap-fib-2u">
-              <div className="min-h-[108px] flex-1 pr-2">
-                <p className="font-script-accent text-[28px] leading-none text-yellow-800 dark:text-yellow-500">
+            <div className="flex items-start justify-between gap-fib-2u">
+              <div className="min-h-[86px] min-w-0 flex-1 pr-2 sm:min-h-[108px]">
+                <p className="font-script-accent text-[24px] leading-none text-yellow-800 sm:text-[28px] dark:text-yellow-500">
                   Our top pick
                 </p>
-                <div className="relative mt-1 min-h-[76px]">
+                <div className="relative mt-1 min-h-[60px] sm:min-h-[76px]">
                   {slides.map((s, i) => (
                     <div
                       key={`copy-${s.slug}`}
@@ -151,16 +166,16 @@ export function TopPickSection({
                       {i === index ? (
                         <h2
                           id="top-pick-heading"
-                          className="text-fib-34 leading-tight font-extrabold text-ink dark:text-sun-100"
+                          className="text-2xl leading-tight font-extrabold text-ink sm:text-fib-34 dark:text-sun-100"
                         >
                           {s.name}
                         </h2>
                       ) : (
-                        <p className="text-fib-34 leading-tight font-extrabold text-ink dark:text-sun-100">
+                        <p className="text-2xl leading-tight font-extrabold text-ink sm:text-fib-34 dark:text-sun-100">
                           {s.name}
                         </p>
                       )}
-                      <p className="mt-1 line-clamp-2 max-w-md text-sm text-ink-soft dark:text-sun-200/85">
+                      <p className="mt-0.5 line-clamp-2 max-w-md text-xs text-ink-soft sm:mt-1 sm:text-sm dark:text-sun-200/85">
                         {s.description}
                       </p>
                     </div>
@@ -175,7 +190,7 @@ export function TopPickSection({
                       type="button"
                       onClick={prev}
                       aria-label="Previous top pick"
-                      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-ink hover:bg-sun-200"
+                      className="hidden size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-ink hover:bg-sun-200 sm:inline-flex"
                     >
                       <ChevronLeft className="size-4" />
                     </button>
@@ -183,7 +198,7 @@ export function TopPickSection({
                       type="button"
                       onClick={next}
                       aria-label="Next top pick"
-                      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-ink hover:bg-sun-200"
+                      className="hidden size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-card text-ink hover:bg-sun-200 sm:inline-flex"
                     >
                       <ChevronRight className="size-4" />
                     </button>
@@ -191,7 +206,7 @@ export function TopPickSection({
                 )}
                 <Link
                   href={`/dish/${active.slug}`}
-                  className="inline-flex min-h-11 items-center gap-1 pl-2 text-fib-13 font-bold text-green-700 hover:underline focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none dark:text-yellow-500"
+                  className="inline-flex min-h-11 items-center gap-1 pl-1 text-fib-13 font-bold text-green-700 hover:underline focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:pl-2 dark:text-yellow-500"
                 >
                   Details
                   <ArrowRight className="size-3.5" />
@@ -199,7 +214,7 @@ export function TopPickSection({
               </div>
             </div>
 
-            <div className="relative my-fib-3u h-[300px] w-full overflow-hidden rounded-md bg-sun-100/80 dark:bg-green-950/50">
+            <div className="relative my-fib-2u h-[210px] w-full overflow-hidden rounded-md bg-sun-100/80 sm:my-fib-3u sm:h-[300px] dark:bg-green-950/50">
               {slides.map((s, i) => {
                 const sCutout = getAsset(s.cutoutKey) ?? getDishCutout(s.slug)
                 const sSrc: string | undefined = sCutout?.file ?? s.fallbackImage
@@ -209,7 +224,7 @@ export function TopPickSection({
                     key={`slide-img-${s.slug}`}
                     aria-hidden={i !== index}
                     className={cn(
-                      "absolute inset-0 flex items-center justify-center p-fib-3u transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                      "absolute inset-0 flex items-center justify-center p-fib-2u transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-fib-3u",
                       i === index
                         ? "opacity-100 scale-100 rotate-0"
                         : "pointer-events-none opacity-0 scale-95 -rotate-2"
@@ -222,7 +237,7 @@ export function TopPickSection({
                         fill
                         sizes="(max-width: 1024px) 90vw, 560px"
                         priority={i === 0}
-                        className="cutout-shadow object-contain p-fib-3u"
+                        className="cutout-shadow object-contain p-fib-2u sm:p-fib-3u"
                       />
                     ) : (
                       <IsoconDish size={89} />
@@ -232,19 +247,37 @@ export function TopPickSection({
               })}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-fib-2u">
-              <div className="flex items-center gap-fib-2u">
-                <span className="font-display text-fib-21 font-bold text-ink dark:text-sun-100">
-                  {!active.isAvailable && active.priceKobo === 0
-                    ? "Price pending"
-                    : formatNairaFromKobo(active.priceKobo)}
-                </span>
-                <SpiceMeter level={active.spiceLevel} />
+            <div className="flex flex-col gap-fib-1u sm:flex-row sm:items-center sm:justify-between sm:gap-fib-2u">
+              <div className="flex items-center justify-between gap-fib-2u sm:justify-start">
+                <div className="flex items-center gap-fib-1u sm:gap-fib-2u">
+                  <span className="font-display text-lg font-bold text-ink sm:text-fib-21 dark:text-sun-100">
+                    {!active.isAvailable && active.priceKobo === 0
+                      ? "Price pending"
+                      : formatNairaFromKobo(active.priceKobo)}
+                  </span>
+                  <SpiceMeter level={active.spiceLevel} />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    addItem({
+                      dishId: active.id,
+                      slug: active.slug,
+                      name: active.name,
+                      unitPriceKobo: active.priceKobo,
+                      imageFile: imageSrc,
+                    })
+                  }
+                  className="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-yellow-500 px-fib-3u font-display text-xs font-bold text-ink shadow-warm-sm hover:bg-yellow-600 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:hidden"
+                >
+                  Add to cart
+                </button>
               </div>
 
               {slides.length > 1 && (
                 <div
-                  className="flex items-center gap-1.5"
+                  className="flex items-center justify-center gap-1.5"
                   role="tablist"
                   aria-label="Top pick slides"
                 >
@@ -256,7 +289,7 @@ export function TopPickSection({
                       aria-selected={i === index}
                       aria-label={`Show ${s.name}`}
                       onClick={() => setIndex(i)}
-                      className="flex min-h-11 cursor-pointer items-center px-0.5"
+                      className="flex min-h-8 cursor-pointer items-center px-0.5 sm:min-h-11"
                     >
                       <span
                         className={cn(
@@ -282,7 +315,7 @@ export function TopPickSection({
                     imageFile: imageSrc,
                   })
                 }
-                className="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-yellow-500 px-fib-5u font-display text-sm font-bold text-ink shadow-warm-sm hover:bg-yellow-600 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                className="hidden min-h-11 cursor-pointer items-center rounded-full bg-yellow-500 px-fib-5u font-display text-sm font-bold text-ink shadow-warm-sm hover:bg-yellow-600 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:inline-flex"
               >
                 Add to cart
               </button>
