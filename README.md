@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>🍲 Nigerian Kitchen</h1>
+<h1>🍲 Fill ur belly</h1>
 <p><strong>A full-stack Nigerian food restaurant &amp; online ordering platform.</strong></p>
 <p>Public storefront · Interactive menu · Server-priced cart &amp; checkout · Customer accounts · Flutterwave v3 payments · Live SSE kitchen tracking · Back-office admin console</p>
 

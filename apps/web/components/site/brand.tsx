@@ -4,6 +4,55 @@ import imgPalmMuralDark from "@public/brand/palm-mural-dark.jpg"
 import { cn } from "@workspace/ui/lib/utils"
 import { site } from "@/lib/site-config"
 
+export function TongueLMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 44 44"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    >
+      {/* Plump organic curved tongue licking out to form the L */}
+      <path
+        d="M9 5C9 3.343 10.343 2 12 2H17C18.657 2 20 3.343 20 5V17.5C20 22 22.8 24.4 27.8 23.6C32.5 22.8 36.2 21.8 39.2 24.2C42.2 26.6 42.4 31.4 39.4 35.1C35.8 39.6 28.8 41.8 21.5 41.5C13.5 41.1 9 35.8 9 27.2V5Z"
+        fill="url(#tongueGrad)"
+      />
+      {/* Soft center tongue groove following the curve */}
+      <path
+        d="M14.5 7.5V22.5C14.5 28.5 17.8 32.8 24.5 32.8C28.8 32.8 32.5 31.4 35.2 29.2"
+        stroke="#8C1D1B"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        opacity="0.5"
+      />
+      {/* Wet glossy highlight near the curled tip */}
+      <path
+        d="M27.5 27.2C31.2 26.4 34.4 26.6 36.2 28.1"
+        stroke="#FFE0DC"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        opacity="0.88"
+      />
+      <ellipse cx="22.2" cy="36.2" rx="2.6" ry="1.2" fill="#FFD1CB" opacity="0.55" />
+      <defs>
+        <linearGradient
+          id="tongueGrad"
+          x1="12"
+          y1="2"
+          x2="38"
+          y2="40"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#F05252" />
+          <stop offset="55%" stopColor="#DF2E2E" />
+          <stop offset="100%" stopColor="#B91C1C" />
+        </linearGradient>
+      </defs>
+    </svg>
+  )
+}
+
 export function Logo({
   className,
   tone = "light",
@@ -12,15 +61,30 @@ export function Logo({
   tone?: "light" | "dark"
   priority?: boolean
 }) {
+  const inkClass = tone === "light" ? "text-sand-light" : "text-ink"
+
   return (
     <span
+      aria-label={site.name}
       className={cn(
-        "inline-block font-display text-lg font-bold tracking-tight sm:text-xl",
-        tone === "light" ? "text-sand-light" : "text-ink",
+        "inline-flex flex-col items-start leading-none select-none",
+        inkClass,
         className
       )}
     >
-      {site.name}
+      <span className="inline-flex items-end font-display text-[1.15rem] leading-[0.82] font-extrabold tracking-tight sm:text-[1.45rem]">
+        <span>FI</span>
+        <TongueLMark className="-mx-[1px] mb-[1px] h-[1.1rem] w-auto sm:h-[1.35rem]" />
+        <span>L</span>
+      </span>
+      <span
+        className={cn(
+          "pl-[1px] font-script-accent text-[0.78rem] leading-[0.9] font-semibold tracking-normal sm:text-[0.95rem]",
+          tone === "light" ? "text-yellow-500" : "text-yellow-800"
+        )}
+      >
+        ur belly
+      </span>
     </span>
   )
 }

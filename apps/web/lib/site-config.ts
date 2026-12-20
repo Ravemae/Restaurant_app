@@ -17,7 +17,7 @@ import imgMenuPanFriedSteak from "@public/images/menu-pan-fried-steak.jpg"
 import imgMenuSteak from "@public/images/menu-steak.jpg"
 import imgMenuTequilaSunrise from "@public/images/menu-tequila-sunrise.jpg"
 
-const brandName = process.env.NEXT_PUBLIC_BRAND_NAME?.trim() || "Nigerian Kitchen"
+const brandName = process.env.NEXT_PUBLIC_BRAND_NAME?.trim() || "Fill ur belly"
 
 export const site = {
   name: brandName,
