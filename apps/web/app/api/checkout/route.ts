@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
 
-import { signOrderAccessToken } from "@workspace/db/auth/order-token"
 import { createOrderFromCheckout } from "@workspace/db/commerce/orders"
 import { getCurrentSession } from "@/lib/auth-guards"
-import { getAuthSecret } from "@/lib/env"
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit"
 
 function normalizeNigerianPhone(raw: string): string | null {
@@ -69,6 +67,14 @@ export async function POST(req: Request) {
     )
   }
 
+  const session = await getCurrentSession()
+  if (!session?.user) {
+    return NextResponse.json(
+      { error: "Please sign in to place an order." },
+      { status: 401 }
+    )
+  }
+
   try {
     const body = await req.json()
     const parsed = checkoutSchema.safeParse(body)
@@ -100,7 +106,6 @@ export async function POST(req: Request) {
       )
     }
 
-    const session = await getCurrentSession()
     const created = await createOrderFromCheckout({
       inputLines: parsed.data.items,
       fulfilment: parsed.data.fulfilment,
@@ -113,20 +118,13 @@ export async function POST(req: Request) {
       promoCodeStr: parsed.data.promoCode,
       note: parsed.data.note,
       ageConfirmed: parsed.data.ageConfirmed,
-      userId: session?.user?.id ?? null,
+      userId: session.user.id,
     })
 
-    const orderUrl = session?.user
-      ? `/order/${created.orderNumber}`
-      : `/order/${created.orderNumber}?token=${encodeURIComponent(
-          signOrderAccessToken(
-            created.orderNumber,
-            parsed.data.guestEmail,
-            getAuthSecret()
-          )
-        )}`
-
-    return NextResponse.json({ ...created, orderUrl }, { status: 201 })
+    return NextResponse.json(
+      { ...created, orderUrl: `/order/${created.orderNumber}` },
+      { status: 201 }
+    )
   } catch (err) {
     return NextResponse.json(
       {

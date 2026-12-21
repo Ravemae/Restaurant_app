@@ -63,32 +63,31 @@ export async function GET(
 
   // Fallback server-side verification when webhook cannot reach localhost or is delayed.
   // Never trusts query ?status=; always verifies directly against Flutterwave's API.
-  if (
-    currentStatus === "pending_payment" &&
-    isFlutterwaveConfigured() &&
-    (txIdParam || txRefParam)
-  ) {
+  if (currentStatus === "pending_payment" && isFlutterwaveConfigured()) {
     try {
       const latest = await getLatestPaymentForOrder(order.id)
-      const verified = txIdParam
-        ? await verifyFlutterwaveTransaction(txIdParam)
-        : await verifyFlutterwaveByReference(txRefParam ?? latest?.reference ?? "")
+      const refToCheck = txRefParam ?? latest?.reference ?? ""
+      if (txIdParam || refToCheck) {
+        const verified = txIdParam
+          ? await verifyFlutterwaveTransaction(txIdParam)
+          : await verifyFlutterwaveByReference(refToCheck)
 
-      if (verified.tx_ref) {
-        const result = await applyVerifiedPayment({
-          reference: verified.tx_ref,
-          providerTransactionId: String(verified.id),
-          verifiedStatus: verified.status,
-          verifiedAmountKobo: nairaToKobo(verified.amount),
-          verifiedCurrency: verified.currency,
-          rawEvent: verified.raw,
-        })
-        if (result.outcome === "confirmed") {
-          currentStatus = "confirmed"
-          updatedAt = new Date()
-          void sendOrderConfirmedNotification(result.orderNumber).catch(
-            () => {}
-          )
+        if (verified.tx_ref) {
+          const result = await applyVerifiedPayment({
+            reference: verified.tx_ref,
+            providerTransactionId: String(verified.id),
+            verifiedStatus: verified.status,
+            verifiedAmountKobo: nairaToKobo(verified.amount),
+            verifiedCurrency: verified.currency,
+            rawEvent: verified.raw,
+          })
+          if (result.outcome === "confirmed") {
+            currentStatus = "confirmed"
+            updatedAt = new Date()
+            void sendOrderConfirmedNotification(result.orderNumber).catch(
+              () => {}
+            )
+          }
         }
       }
     } catch {

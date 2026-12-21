@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { redirect } from "next/navigation"
 
 import {
   getUserProfile,
@@ -21,18 +22,17 @@ export const metadata: Metadata = {
 }
 
 export default async function CheckoutPage() {
-  const [zones, shopStatus, session] = await Promise.all([
+  const session = await getCurrentSession()
+  if (!session?.user) {
+    redirect("/login?next=/checkout")
+  }
+
+  const [zones, shopStatus, profile, addresses] = await Promise.all([
     getActiveDeliveryZones(),
     isShopOpenNow(),
-    getCurrentSession(),
+    getUserProfile(session.user.id),
+    listUserAddresses(session.user.id),
   ])
-
-  const [profile, addresses] = session?.user
-    ? await Promise.all([
-        getUserProfile(session.user.id),
-        listUserAddresses(session.user.id),
-      ])
-    : [null, []]
 
   const defaultAddr = addresses.find((a) => a.isDefault) ?? addresses[0] ?? null
 
