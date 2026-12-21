@@ -7,7 +7,10 @@ import { ArrowRight } from "lucide-react"
 
 import { IsoconDish } from "@workspace/ui/icons/isocons"
 import { cn } from "@workspace/ui/lib/utils"
-import type { MenuItemListEntry } from "@workspace/db/queries/menu"
+import type {
+  DefaultComboSelection,
+  MenuItemListEntry,
+} from "@workspace/db/queries/menu"
 import { useCart } from "@/components/cart/cart-provider"
 import { SpiceMeter } from "@/components/menu/spice-meter"
 import { getDishCutout } from "@/lib/assets"
@@ -22,9 +25,11 @@ type CategoryTab = {
 export function MenuPreview({
   categories,
   items,
+  defaultCombos = {},
 }: {
   categories: CategoryTab[]
   items: MenuItemListEntry[]
+  defaultCombos?: Record<string, DefaultComboSelection>
 }) {
   const [activeSlug, setActiveSlug] = React.useState<string>("all")
   const { addItem } = useCart()
@@ -138,13 +143,15 @@ export function MenuPreview({
                   href={`/dish/${item.slug}`}
                   className="block space-y-fib-2u focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                 >
-                  {/* Top: crisp title + 1-line subtitle */}
+                  {/* Top: crisp title + 1-line combo subtitle */}
                   <div>
                     <h3 className="text-fib-21 font-bold text-foreground">
                       {item.name}
                     </h3>
                     <p className="mt-0.5 line-clamp-1 text-fib-13 text-muted-foreground">
-                      {item.category.name} · ~{item.prepMinutes} mins
+                      {defaultCombos[item.id]?.optionLabels?.length
+                        ? `With ${defaultCombos[item.id]!.optionLabels.join(" · ")}`
+                        : `${item.category.name} · ~${item.prepMinutes} mins`}
                     </p>
                   </div>
 
@@ -170,7 +177,10 @@ export function MenuPreview({
                     <p className="font-display text-sm font-bold text-foreground">
                       {isPricePending
                         ? "Price pending"
-                        : formatNairaFromKobo(item.priceKobo)}
+                        : formatNairaFromKobo(
+                            item.priceKobo +
+                              (defaultCombos[item.id]?.extraKobo ?? 0)
+                          )}
                     </p>
                     <SpiceMeter level={item.spiceLevel} />
                   </div>
@@ -178,15 +188,20 @@ export function MenuPreview({
                   <button
                     type="button"
                     aria-label={`Order ${item.name}`}
-                    onClick={() =>
+                    onClick={() => {
+                      const combo = defaultCombos[item.id]
                       addItem({
                         dishId: item.id,
+                        menuItemId: item.id,
                         slug: item.slug,
                         name: item.name,
-                        unitPriceKobo: item.priceKobo,
+                        optionIds: combo?.optionIds ?? [],
+                        optionLabels: combo?.optionLabels ?? [],
+                        unitPriceKobo:
+                          item.priceKobo + (combo?.extraKobo ?? 0),
                         imageFile: cutout?.file,
                       })
-                    }
+                    }}
                     className="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-yellow-500 px-fib-3u font-display text-fib-13 font-bold text-ink shadow-warm-sm transition-colors hover:bg-yellow-600 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                   >
                     Order

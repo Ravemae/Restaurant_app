@@ -1,4 +1,8 @@
-import { getCategories, getMenuItems } from "@workspace/db/queries/menu"
+import {
+  getCategories,
+  getDefaultCombosByDishIds,
+  getMenuItems,
+} from "@workspace/db/queries/menu"
 import { DishKinds } from "@/components/home/dish-kinds"
 import { HeroCarousel } from "@/components/home/hero/hero-carousel"
 import { HowItWorks } from "@/components/home/how-it-works"
@@ -18,6 +22,8 @@ export default async function HomePage() {
     getCategories(),
     getMenuItems(),
   ])
+
+  const defaultCombos = await getDefaultCombosByDishIds(items.map((i) => i.id))
 
   const TOP_PICK_SLUGS = [
     "jollof-rice",
@@ -54,9 +60,17 @@ export default async function HomePage() {
       <main id="main-content">
         <HeroCarousel />
         <DishKinds categories={categories} />
-        <TopPickSection topDish={topDish} topDishes={topDishes} />
+        <TopPickSection
+          topDish={topDish}
+          topDishes={topDishes}
+          defaultCombos={defaultCombos}
+        />
         <HowItWorks />
-        <MenuPreview categories={categories} items={items} />
+        <MenuPreview
+          categories={categories}
+          items={items}
+          defaultCombos={defaultCombos}
+        />
         <SocialProof />
         <VisitReserve />
       </main>

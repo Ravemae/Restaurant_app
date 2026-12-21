@@ -67,57 +67,68 @@ export function CartDrawer() {
               {items.map((item) => (
                 <li
                   key={item.lineId}
-                  className="flex items-center gap-fib-2u rounded-md border border-border bg-card p-fib-2u"
+                  className="flex flex-col gap-fib-2u rounded-md border border-border bg-card p-fib-2u"
                 >
-                  <div className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-sun-200">
-                    {item.imageFile ? (
-                      <Image
-                        src={item.imageFile}
-                        alt={item.name}
-                        fill
-                        sizes="56px"
-                        className="object-contain p-1"
-                      />
-                    ) : (
-                      <div className="flex size-full items-center justify-center">
-                        <IsoconCart size={34} />
-                      </div>
-                    )}
+                  <div className="flex items-start gap-fib-2u">
+                    <div className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-sun-200">
+                      {item.imageFile ? (
+                        <Image
+                          src={item.imageFile}
+                          alt={item.name}
+                          fill
+                          sizes="56px"
+                          className="object-contain p-1"
+                        />
+                      ) : (
+                        <div className="flex size-full items-center justify-center">
+                          <IsoconCart size={34} />
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <Link
+                        href={`/dish/${item.slug}`}
+                        onClick={() => setOpen(false)}
+                        className="block font-display text-sm font-bold hover:underline"
+                      >
+                        {item.name}
+                      </Link>
+                      {item.optionLabels && item.optionLabels.length > 0 && (
+                        <p className="text-[0.75rem] leading-snug text-muted-foreground">
+                          {item.optionLabels.join(" · ")}
+                        </p>
+                      )}
+                      <p className="font-display text-sm font-bold text-ink dark:text-sun-100">
+                        {item.unitPriceKobo === 0
+                          ? "Price pending"
+                          : formatNairaFromKobo(
+                              item.unitPriceKobo * item.quantity
+                            )}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between border-t border-border/60 pt-fib-1u">
                     <Link
                       href={`/dish/${item.slug}`}
                       onClick={() => setOpen(false)}
-                      className="block truncate font-display text-sm font-bold hover:underline"
+                      className="text-xs font-bold text-green-700 hover:underline dark:text-yellow-500"
                     >
-                      {item.name}
+                      Edit options
                     </Link>
-                    {item.optionLabels && item.optionLabels.length > 0 && (
-                      <p className="truncate text-[0.75rem] text-muted-foreground">
-                        {item.optionLabels.join(" · ")}
-                      </p>
-                    )}
-                    <p className="text-fib-13 text-muted-foreground">
-                      {item.unitPriceKobo === 0
-                        ? "Price pending"
-                        : formatNairaFromKobo(
-                            item.unitPriceKobo * item.quantity
-                          )}
-                    </p>
-                  </div>
 
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      aria-label={`Decrease ${item.name} quantity`}
-                      onClick={() =>
-                        updateQuantity(item.lineId, item.quantity - 1)
-                      }
-                      className="inline-flex size-11 min-w-11 cursor-pointer items-center justify-center rounded-sm border border-border hover:bg-sun-200 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
-                    >
-                      <Minus className="size-3.5" />
-                    </button>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        aria-label={`Decrease ${item.name} quantity`}
+                        onClick={() =>
+                          updateQuantity(item.lineId, item.quantity - 1)
+                        }
+                        className="inline-flex size-10 min-w-10 cursor-pointer items-center justify-center rounded-sm border border-border hover:bg-sun-200 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                      >
+                        <Minus className="size-3.5" />
+                      </button>
                     <span className="min-w-6 text-center font-display text-sm font-bold">
                       {item.quantity}
                     </span>
@@ -135,10 +146,11 @@ export function CartDrawer() {
                       type="button"
                       aria-label={`Remove ${item.name}`}
                       onClick={() => removeItem(item.lineId)}
-                      className="inline-flex size-11 min-w-11 cursor-pointer items-center justify-center rounded-sm text-danger hover:bg-danger/10 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                      className="inline-flex size-10 min-w-10 cursor-pointer items-center justify-center rounded-sm text-danger hover:bg-danger/10 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       <Trash2 className="size-4" />
                     </button>
+                    </div>
                   </div>
                 </li>
               ))}

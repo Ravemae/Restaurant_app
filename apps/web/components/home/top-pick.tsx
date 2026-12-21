@@ -7,7 +7,10 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 
 import { IsoconDish } from "@workspace/ui/icons/isocons"
 import { cn } from "@workspace/ui/lib/utils"
-import type { MenuItemListEntry } from "@workspace/db/queries/menu"
+import type {
+  DefaultComboSelection,
+  MenuItemListEntry,
+} from "@workspace/db/queries/menu"
 import { useCart } from "@/components/cart/cart-provider"
 import { SpiceMeter } from "@/components/menu/spice-meter"
 import { getAsset, getDishCutout } from "@/lib/assets"
@@ -75,9 +78,11 @@ const PICK_CUTOUT_MAP: Record<string, string> = {
 export function TopPickSection({
   topDish,
   topDishes = [],
+  defaultCombos = {},
 }: {
   topDish?: MenuItemListEntry
   topDishes?: MenuItemListEntry[]
+  defaultCombos?: Record<string, DefaultComboSelection>
 }) {
   const { addItem } = useCart()
   const [index, setIndex] = React.useState(0)
@@ -110,6 +115,8 @@ export function TopPickSection({
   }, [paused, slides.length])
 
   const active = slides[index] ?? slides[0]!
+  const activeCombo = defaultCombos[active.id]
+  const activeUnitPriceKobo = active.priceKobo + (activeCombo?.extraKobo ?? 0)
   const cutout = getAsset(active.cutoutKey) ?? getDishCutout(active.slug)
   const imageSrc: string | undefined = cutout?.file ?? active.fallbackImage
 
@@ -176,7 +183,9 @@ export function TopPickSection({
                         </p>
                       )}
                       <p className="mt-0.5 line-clamp-2 max-w-md text-xs text-ink-soft sm:mt-1 sm:text-sm dark:text-sun-200/85">
-                        {s.description}
+                        {defaultCombos[s.id]?.optionLabels?.length
+                          ? `Combo: ${defaultCombos[s.id]!.optionLabels.join(" · ")}`
+                          : s.description}
                       </p>
                     </div>
                   ))}
@@ -251,9 +260,9 @@ export function TopPickSection({
               <div className="flex items-center justify-between gap-fib-2u sm:justify-start">
                 <div className="flex items-center gap-fib-1u sm:gap-fib-2u">
                   <span className="font-display text-lg font-bold text-ink sm:text-fib-21 dark:text-sun-100">
-                    {!active.isAvailable && active.priceKobo === 0
+                    {!active.isAvailable && activeUnitPriceKobo === 0
                       ? "Price pending"
-                      : formatNairaFromKobo(active.priceKobo)}
+                      : formatNairaFromKobo(activeUnitPriceKobo)}
                   </span>
                   <SpiceMeter level={active.spiceLevel} />
                 </div>
@@ -263,9 +272,12 @@ export function TopPickSection({
                   onClick={() =>
                     addItem({
                       dishId: active.id,
+                      menuItemId: active.id,
                       slug: active.slug,
                       name: active.name,
-                      unitPriceKobo: active.priceKobo,
+                      optionIds: activeCombo?.optionIds ?? [],
+                      optionLabels: activeCombo?.optionLabels ?? [],
+                      unitPriceKobo: activeUnitPriceKobo,
                       imageFile: imageSrc,
                     })
                   }
@@ -309,9 +321,12 @@ export function TopPickSection({
                 onClick={() =>
                   addItem({
                     dishId: active.id,
+                    menuItemId: active.id,
                     slug: active.slug,
                     name: active.name,
-                    unitPriceKobo: active.priceKobo,
+                    optionIds: activeCombo?.optionIds ?? [],
+                    optionLabels: activeCombo?.optionLabels ?? [],
+                    unitPriceKobo: activeUnitPriceKobo,
                     imageFile: imageSrc,
                   })
                 }

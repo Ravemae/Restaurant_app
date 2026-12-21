@@ -157,3 +157,50 @@ export async function getActivePromoBanners() {
 export type ActivePromoBanner = Awaited<
   ReturnType<typeof getActivePromoBanners>
 >[number]
+
+export interface DefaultComboSelection {
+  optionIds: string[]
+  optionLabels: string[]
+  extraKobo: number
+}
+
+export async function getDefaultCombosByDishIds(
+  menuItemIds: string[]
+): Promise<Record<string, DefaultComboSelection>> {
+  if (menuItemIds.length === 0) return {}
+  const db = getDb()
+  const rows = await db.query.itemOptionGroup.findMany({
+    where: (tbl, { inArray }) => inArray(tbl.menuItemId, menuItemIds),
+    orderBy: (tbl, { asc }) => [asc(tbl.sortOrder)],
+    with: {
+      optionGroup: {
+        with: {
+          options: true,
+        },
+      },
+    },
+  })
+
+  const result: Record<string, DefaultComboSelection> = {}
+  for (const row of rows) {
+    const group = row.optionGroup
+    if (!group || group.minSelect <= 0) continue
+
+    const available = group.options.filter((o) => o.isAvailable)
+    const picked = available.slice(0, group.minSelect)
+    if (picked.length === 0) continue
+
+    const entry = (result[row.menuItemId] ??= {
+      optionIds: [],
+      optionLabels: [],
+      extraKobo: 0,
+    })
+    for (const opt of picked) {
+      entry.optionIds.push(opt.id)
+      entry.optionLabels.push(opt.name)
+      entry.extraKobo += opt.priceDeltaKobo
+    }
+  }
+
+  return result
+}

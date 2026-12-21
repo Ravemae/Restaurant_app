@@ -428,21 +428,49 @@ export function CheckoutClient({
 
       {/* Section 3: Review & Pay */}
       <aside className="h-fit space-y-fib-3u rounded-lg border border-border bg-card p-fib-3u shadow-card">
-        <h2 className="text-fib-21 font-bold">3. Review &amp; Pay</h2>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-fib-21 font-bold">3. Review &amp; Pay</h2>
+          <Link
+            href="/cart"
+            className="text-fib-13 font-bold text-green-700 hover:underline"
+          >
+            Edit cart
+          </Link>
+        </div>
 
         <ul className="space-y-fib-1u border-b border-border pb-fib-2u text-fib-13">
-          {(priced?.lines ?? items).map((line, idx) => (
-            <li key={idx} className="flex justify-between gap-2">
-              <span>
-                {line.quantity}x {line.name}
-              </span>
-              <span className="font-bold">
-                {"lineTotalKobo" in line
-                  ? formatNairaFromKobo(line.lineTotalKobo)
-                  : formatNairaFromKobo(line.unitPriceKobo * line.quantity)}
-              </span>
-            </li>
-          ))}
+          {items.map((item, idx) => {
+            const pricedLine = priced?.lines[idx]
+            return (
+              <li key={item.lineId} className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <Link
+                    href={`/dish/${item.slug}`}
+                    className="font-semibold hover:text-green-700 hover:underline"
+                  >
+                    {item.quantity}x {item.name}
+                  </Link>
+                  {item.optionLabels.length > 0 && (
+                    <p className="text-xs text-muted-foreground">
+                      {item.optionLabels.join(" · ")}
+                    </p>
+                  )}
+                  <Link
+                    href={`/dish/${item.slug}`}
+                    className="text-xs font-semibold text-green-700 hover:underline"
+                  >
+                    Edit options
+                  </Link>
+                </div>
+                <span className="shrink-0 font-bold">
+                  {formatNairaFromKobo(
+                    pricedLine?.lineTotalKobo ??
+                      item.unitPriceKobo * item.quantity
+                  )}
+                </span>
+              </li>
+            )
+          })}
         </ul>
 
         {/* Promo code */}
