@@ -68,12 +68,15 @@ export default async function OrderStatusPage({
     sessionUserId: session?.user?.id ?? null,
     sessionRole: profile?.role ?? null,
   })
-  const hasGuestTokenAccess = verifyOrderAccessToken(
-    order.number,
-    order.guestEmail,
-    token,
-    getAuthSecret()
-  )
+  const hasGuestTokenAccess =
+    !hasSessionAccess && token
+      ? verifyOrderAccessToken(
+          order.number,
+          order.guestEmail,
+          token,
+          getAuthSecret()
+        )
+      : false
 
   if (!hasSessionAccess && !hasGuestTokenAccess) {
     notFound()

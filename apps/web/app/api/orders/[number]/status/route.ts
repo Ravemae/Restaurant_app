@@ -47,12 +47,15 @@ export async function GET(
     sessionUserId: session?.user?.id ?? null,
     sessionRole: profile?.role ?? null,
   })
-  const hasToken = verifyOrderAccessToken(
-    order.number,
-    order.guestEmail,
-    token,
-    getAuthSecret()
-  )
+  const hasToken =
+    !hasSession && token
+      ? verifyOrderAccessToken(
+          order.number,
+          order.guestEmail,
+          token,
+          getAuthSecret()
+        )
+      : false
 
   if (!hasSession && !hasToken) {
     return NextResponse.json({ error: "Not found" }, { status: 404 })
