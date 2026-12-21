@@ -26,7 +26,8 @@ export default async function AccountPage({
     requireUser("/account"),
     searchParams,
   ])
-  const orders = await listUserOrders(session.user.id)
+  const allOrders = await listUserOrders(session.user.id)
+  const orders = allOrders.filter((o) => o.status !== "pending_payment")
 
   return (
     <>

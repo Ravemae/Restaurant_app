@@ -59,7 +59,7 @@ export function CheckoutClient({
 }) {
   const router = useRouter()
   const { toast } = useToast()
-  const { items, clear } = useCart()
+  const { items } = useCart()
 
   const [fulfilment, setFulfilment] = React.useState<
     "pickup" | "delivery" | "dine_in"
@@ -174,10 +174,9 @@ export function CheckoutClient({
         return
       }
 
-      clear()
       toast({
-        title: `Order ${data.orderNumber} created`,
-        description: "Proceeding to order summary.",
+        title: `Order ${data.orderNumber} ready for payment`,
+        description: "Your cart stays saved until payment is confirmed.",
         tone: "success",
       })
       router.push(data.orderUrl ?? `/order/${data.orderNumber}`)

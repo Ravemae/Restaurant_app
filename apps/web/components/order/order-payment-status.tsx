@@ -4,6 +4,7 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 import { CreditCard, Loader2, RefreshCw } from "lucide-react"
 
+import { useCart } from "@/components/cart/cart-provider"
 import { formatNairaFromKobo } from "@/lib/format"
 
 interface OrderPaymentStatusProps {
@@ -28,12 +29,31 @@ export function OrderPaymentStatus({
   transactionIdParam,
 }: OrderPaymentStatusProps) {
   const router = useRouter()
+  const { clear: clearCart } = useCart()
   const [status, setStatus] = React.useState(initialStatus)
   const [polling, setPolling] = React.useState(
     returnedFromGateway && initialStatus === "pending_payment"
   )
   const [initiating, setInitiating] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
+  const clearedRef = React.useRef(false)
+
+  // Clear the cart only once the order is genuinely paid/confirmed.
+  // If payment fails or is cancelled, the customer keeps all items in their cart.
+  React.useEffect(() => {
+    if (clearedRef.current) return
+    if (
+      status === "confirmed" ||
+      status === "preparing" ||
+      status === "ready" ||
+      status === "out_for_delivery" ||
+      status === "delivered" ||
+      status === "picked_up"
+    ) {
+      clearedRef.current = true
+      clearCart()
+    }
+  }, [status, clearCart])
 
   React.useEffect(() => {
     if (!polling || status !== "pending_payment") return
