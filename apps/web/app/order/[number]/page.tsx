@@ -176,26 +176,6 @@ export default async function OrderStatusPage({
           </dl>
         </section>
 
-        {!session?.user && (
-          <div className="flex flex-wrap items-center justify-between gap-fib-2u rounded-lg border border-border bg-sun-200/60 p-fib-3u">
-            <div className="space-y-0.5">
-              <p className="font-bold text-ink">
-                Create an account to track all your orders
-              </p>
-              <p className="text-fib-13 text-muted-foreground">
-                Sign up with {order.guestEmail} and this order links
-                automatically.
-              </p>
-            </div>
-            <Link
-              href={`/register?next=${encodeURIComponent(`/order/${order.number}`)}`}
-              className="inline-flex min-h-11 items-center rounded-full bg-green-700 px-fib-3u font-display text-sm font-bold text-white hover:bg-green-900"
-            >
-              Create account
-            </Link>
-          </div>
-        )}
-
         <div>
           <Link
             href="/menu"

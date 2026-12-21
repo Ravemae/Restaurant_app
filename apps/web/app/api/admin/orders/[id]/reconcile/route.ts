@@ -1,14 +1,13 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
 
-import { getUserProfile } from "@workspace/db/auth/accounts"
 import {
   applyVerifiedPayment,
   getLatestPaymentForOrder,
   nairaToKobo,
 } from "@workspace/db/commerce/payments"
 
-import { getCurrentSession } from "@/lib/auth-guards"
+import { requireApiStaffOrAdmin } from "@/lib/admin-auth"
 import { verifyFlutterwaveByReference } from "@/lib/flutterwave"
 import { sendOrderConfirmedNotification } from "@/lib/notifications"
 
@@ -18,14 +17,8 @@ export async function POST(
   _req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const session = await getCurrentSession()
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
-  const profile = await getUserProfile(session.user.id)
-  if (profile?.role !== "staff" && profile?.role !== "admin") {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
-  }
+  const authCtx = await requireApiStaffOrAdmin()
+  if (!authCtx.ok) return authCtx.response
 
   const parsed = paramsSchema.safeParse(await context.params)
   if (!parsed.success) {

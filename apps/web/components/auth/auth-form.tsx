@@ -5,21 +5,25 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Eye, EyeOff, Loader2 } from "lucide-react"
 
-import { authClient } from "@/lib/auth-client"
-
 interface AuthFormProps {
   mode: "login" | "register"
   nextPath: string
   googleEnabled: boolean
+  initialError?: string
 }
 
-export function AuthForm({ mode, nextPath, googleEnabled }: AuthFormProps) {
+export function AuthForm({
+  mode,
+  nextPath,
+  googleEnabled,
+  initialError,
+}: AuthFormProps) {
   const router = useRouter()
   const [name, setName] = React.useState("")
   const [email, setEmail] = React.useState("")
   const [password, setPassword] = React.useState("")
   const [showPassword, setShowPassword] = React.useState(false)
-  const [error, setError] = React.useState<string | null>(null)
+  const [error, setError] = React.useState<string | null>(initialError ?? null)
   const [loading, setLoading] = React.useState(false)
 
   const isRegister = mode === "register"
@@ -27,54 +31,36 @@ export function AuthForm({ mode, nextPath, googleEnabled }: AuthFormProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
-
-    const normalizedEmail = email.trim().toLowerCase()
-    if (!normalizedEmail) {
-      setError("Please enter your email address.")
-      return
-    }
-    if (password.length < 8) {
-      setError("Password must be at least 8 characters.")
-      return
-    }
-    if (isRegister && name.trim().length < 2) {
-      setError("Please enter your full name.")
-      return
-    }
-
     setLoading(true)
+
     try {
-      if (isRegister) {
-        const res = await authClient.signUp.email({
-          name: name.trim(),
-          email: normalizedEmail,
-          password,
-        })
-        if (res.error) {
-          setError(res.error.message ?? "Could not create your account.")
-          return
-        }
-      } else {
-        const res = await authClient.signIn.email({
-          email: normalizedEmail,
-          password,
-        })
-        if (res.error) {
-          setError("Invalid email or password.")
-          return
-        }
+      const endpoint = isRegister ? "/api/auth/register" : "/api/auth/login"
+      const body = isRegister
+        ? { name: name.trim(), email: email.trim().toLowerCase(), password }
+        : { email: email.trim().toLowerCase(), password }
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      })
+
+      const data = (await res.json()) as { error?: string }
+      if (!res.ok) {
+        setError(data.error ?? "Authentication failed.")
+        return
       }
 
       router.push(nextPath)
       router.refresh()
     } catch {
-      setError("Something went wrong. Please try again.")
+      setError("Network error. Please try again.")
     } finally {
       setLoading(false)
     }
   }
 
-  const handleGoogleSignIn = async () => {
+  const handleGoogleClick = () => {
     setError(null)
     if (!googleEnabled) {
       setError(
@@ -82,16 +68,9 @@ export function AuthForm({ mode, nextPath, googleEnabled }: AuthFormProps) {
       )
       return
     }
-    setLoading(true)
-    try {
-      await authClient.signIn.social({
-        provider: "google",
-        callbackURL: nextPath,
-      })
-    } catch {
-      setError("Could not start Google sign-in.")
-      setLoading(false)
-    }
+    window.location.assign(
+      `/api/auth/google?next=${encodeURIComponent(nextPath)}`
+    )
   }
 
   return (
@@ -105,8 +84,8 @@ export function AuthForm({ mode, nextPath, googleEnabled }: AuthFormProps) {
         </h1>
         <p className="text-fib-13 text-muted-foreground">
           {isRegister
-            ? "Save delivery addresses and link past guest orders automatically."
-            : "Access your saved addresses, past orders, and faster checkout."}
+            ? "Create a customer account to track your orders and save addresses."
+            : "Sign in with your email and password or Google account."}
         </p>
       </div>
 
@@ -114,7 +93,7 @@ export function AuthForm({ mode, nextPath, googleEnabled }: AuthFormProps) {
         <button
           type="button"
           disabled={loading}
-          onClick={() => void handleGoogleSignIn()}
+          onClick={handleGoogleClick}
           className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-border bg-background px-fib-3u font-display text-sm font-bold text-foreground transition hover:bg-muted disabled:opacity-60"
         >
           <svg viewBox="0 0 24 24" className="size-4 shrink-0" aria-hidden="true">
@@ -137,6 +116,7 @@ export function AuthForm({ mode, nextPath, googleEnabled }: AuthFormProps) {
           </svg>
           Continue with Google
         </button>
+
         <div className="my-fib-2u flex items-center gap-fib-2u text-fib-13 text-muted-foreground">
           <span className="h-px flex-1 bg-border" />
           <span>or</span>
@@ -144,7 +124,7 @@ export function AuthForm({ mode, nextPath, googleEnabled }: AuthFormProps) {
         </div>
       </div>
 
-      <form onSubmit={(e) => void handleSubmit(e)} className="mt-fib-3u space-y-fib-2u">
+      <form onSubmit={(e) => void handleSubmit(e)} className="space-y-fib-2u">
         {isRegister && (
           <div className="space-y-1">
             <label htmlFor="auth-name" className="text-fib-13 font-bold">
@@ -199,7 +179,7 @@ export function AuthForm({ mode, nextPath, googleEnabled }: AuthFormProps) {
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute top-0 right-0 flex size-11 items-center justify-center text-muted-foreground hover:text-foreground"
+              className="absolute top-0 right-0 flex size-11 cursor-pointer items-center justify-center text-muted-foreground hover:text-foreground"
             >
               {showPassword ? (
                 <EyeOff className="size-4" />
@@ -222,7 +202,7 @@ export function AuthForm({ mode, nextPath, googleEnabled }: AuthFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-yellow-500 px-fib-5u font-display text-sm font-bold text-ink transition hover:bg-yellow-600 disabled:opacity-60"
+          className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-yellow-500 px-fib-5u font-display text-sm font-bold text-ink transition hover:bg-yellow-600 disabled:opacity-60"
         >
           {loading && <Loader2 className="size-4 animate-spin" />}
           {isRegister ? "Create account" : "Sign in"}

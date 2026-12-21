@@ -15,7 +15,6 @@
     "@gsap/react": "2.1.2",
     "@workspace/db": "*",
     "@workspace/ui": "*",
-    "better-auth": "1.7.31",
     "gsap": "3.14.2",
     "lucide-react": "^1.47.0",
     "next": "16.5.3",

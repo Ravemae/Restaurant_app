@@ -1,10 +1,8 @@
-import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
 import type { UserRole } from "@workspace/db/auth/accounts"
-import { getUserProfile } from "@workspace/db/auth/accounts"
 
-import { auth } from "./auth"
+import { getSessionFromCookies, type AuthSession } from "./simple-auth"
 
 export function sanitizeNextPath(
   nextParam: string | null | undefined,
@@ -17,14 +15,14 @@ export function sanitizeNextPath(
   return trimmed
 }
 
-export async function getCurrentSession() {
-  return auth.api.getSession({
-    headers: await headers(),
-  })
+export async function getCurrentSession(): Promise<AuthSession | null> {
+  return getSessionFromCookies()
 }
 
-export async function requireUser(currentPath = "/account") {
-  const session = await getCurrentSession()
+export async function requireUser(
+  currentPath = "/account"
+): Promise<AuthSession> {
+  const session = await getSessionFromCookies()
   if (!session?.user) {
     const safeNext = sanitizeNextPath(currentPath, "/account")
     redirect(`/login?next=${encodeURIComponent(safeNext)}`)
@@ -37,12 +35,9 @@ export async function requireRole(
   currentPath = "/admin"
 ) {
   const session = await requireUser(currentPath)
-  const profile = await getUserProfile(session.user.id)
-  const role: UserRole = profile?.role ?? "customer"
-
+  const role: UserRole = session.user.role
   if (!allowedRoles.includes(role)) {
     redirect("/account?error=forbidden")
   }
-
-  return { session, profile, role }
+  return { session, profile: session.user, role }
 }

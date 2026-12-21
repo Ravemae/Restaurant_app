@@ -1,13 +1,12 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
 
-import { getUserProfile } from "@workspace/db/auth/accounts"
 import {
   getLatestPaymentForOrder,
   recordAdminRefund,
 } from "@workspace/db/commerce/payments"
 
-import { getCurrentSession } from "@/lib/auth-guards"
+import { requireApiAdmin } from "@/lib/admin-auth"
 import { refundFlutterwaveTransaction } from "@/lib/flutterwave"
 
 const paramsSchema = z.object({ id: z.string().uuid() })
@@ -20,14 +19,8 @@ export async function POST(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const session = await getCurrentSession()
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
-  const profile = await getUserProfile(session.user.id)
-  if (profile?.role !== "admin") {
-    return NextResponse.json({ error: "Admin role required." }, { status: 403 })
-  }
+  const authCtx = await requireApiAdmin()
+  if (!authCtx.ok) return authCtx.response
 
   const parsedParams = paramsSchema.safeParse(await context.params)
   if (!parsedParams.success) {
@@ -76,7 +69,7 @@ export async function POST(
       amountKobo,
       isFullRefund: amountKobo === latest.amountKobo,
       reason: parsedBody.data.reason,
-      actorId: session.user.id,
+      actorId: authCtx.userId,
       rawEvent: rawRefund,
     })
 

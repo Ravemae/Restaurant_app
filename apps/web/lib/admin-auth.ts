@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server"
 
-import { getUserProfile, type UserRole } from "@workspace/db/auth/accounts"
+import type { UserRole } from "@workspace/db/auth/accounts"
 
-import { getCurrentSession } from "./auth-guards"
+import { getSessionFromCookies } from "./simple-auth"
 
 export type AdminApiContext =
   | {
@@ -18,7 +18,7 @@ export type AdminApiContext =
 export async function requireApiRole(
   allowed: readonly UserRole[]
 ): Promise<AdminApiContext> {
-  const session = await getCurrentSession()
+  const session = await getSessionFromCookies()
   if (!session?.user) {
     return {
       ok: false,
@@ -26,16 +26,14 @@ export async function requireApiRole(
     }
   }
 
-  const profile = await getUserProfile(session.user.id)
-  const role: UserRole = profile?.role ?? "customer"
-  if (!allowed.includes(role)) {
+  if (!allowed.includes(session.user.role)) {
     return {
       ok: false,
       response: NextResponse.json({ error: "Forbidden" }, { status: 403 }),
     }
   }
 
-  return { ok: true, userId: session.user.id, role }
+  return { ok: true, userId: session.user.id, role: session.user.role }
 }
 
 export function requireApiStaffOrAdmin() {

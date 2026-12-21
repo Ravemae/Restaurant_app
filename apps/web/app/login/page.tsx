@@ -4,8 +4,8 @@ import { redirect } from "next/navigation"
 import { AuthForm } from "@/components/auth/auth-form"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
-import { isGoogleAuthEnabled } from "@/lib/auth"
 import { getCurrentSession, sanitizeNextPath } from "@/lib/auth-guards"
+import { isGoogleOAuthConfigured } from "@/lib/simple-auth"
 
 export const dynamic = "force-dynamic"
 
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>
+  searchParams: Promise<{ next?: string; error?: string }>
 }) {
-  const { next } = await searchParams
+  const { next, error } = await searchParams
   const safeNext = sanitizeNextPath(next, "/account")
   const session = await getCurrentSession()
   if (session?.user) {
@@ -33,7 +33,8 @@ export default async function LoginPage({
         <AuthForm
           mode="login"
           nextPath={safeNext}
-          googleEnabled={isGoogleAuthEnabled}
+          googleEnabled={isGoogleOAuthConfigured()}
+          initialError={error}
         />
       </main>
       <SiteFooter />
