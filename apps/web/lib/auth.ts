@@ -10,13 +10,39 @@ import { getAuthSecret, getServerEnv } from "./env"
 
 const env = getServerEnv()
 
+function resolveBaseUrl(): string {
+  if (env.BETTER_AUTH_URL) return env.BETTER_AUTH_URL
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`
+  }
+  return "http://localhost:3000"
+}
+
+const resolvedBaseUrl = resolveBaseUrl()
+const trustedOrigins = Array.from(
+  new Set(
+    [
+      resolvedBaseUrl,
+      "http://localhost:3000",
+      process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "",
+      process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "",
+    ].filter(Boolean)
+  )
+)
+
 export const isGoogleAuthEnabled = Boolean(
   env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
 )
 
 export const auth = betterAuth({
   secret: getAuthSecret(),
-  baseURL: env.BETTER_AUTH_URL ?? "http://localhost:3000",
+  baseURL: resolvedBaseUrl,
+  trustedOrigins,
   database: drizzleAdapter(getDb(), {
     provider: "pg",
     schema,

@@ -34,15 +34,16 @@ export function SiteHeader() {
   const overDarkHero = isHome && !scrolled
 
   return (
-    <header
-      className={cn(
-        "z-40 transition-colors duration-300",
-        isHome ? "fixed inset-x-0 top-0" : "sticky top-0",
-        overDarkHero
-          ? "bg-transparent pt-fib-2u text-white"
-          : "border-b border-line bg-sun-100/90 text-ink backdrop-blur-md dark:border-green-700/30 dark:bg-green-950/90 dark:text-sun-100"
-      )}
-    >
+    <>
+      <header
+        className={cn(
+          "z-40 transition-colors duration-300",
+          isHome ? "fixed inset-x-0 top-0" : "sticky top-0",
+          overDarkHero
+            ? "bg-transparent pt-fib-2u text-white"
+            : "border-b border-line bg-sun-100/90 text-ink backdrop-blur-md dark:border-green-700/30 dark:bg-green-950/90 dark:text-sun-100"
+        )}
+      >
       <div
         className={cn(
           "mx-auto flex items-center justify-between gap-fib-2u py-fib-1u lg:grid lg:grid-cols-[1fr_auto_1fr]",
@@ -117,9 +118,9 @@ export function SiteHeader() {
 
           <Link
             href="/account"
-            aria-label="Account"
+            aria-label="Sign in or account"
             className={cn(
-              "hidden size-11 min-w-11 items-center justify-center rounded-full transition-colors focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none sm:inline-flex",
+              "inline-flex size-11 min-w-11 items-center justify-center rounded-full transition-colors focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none",
               overDarkHero
                 ? "text-white/90 hover:bg-white/15"
                 : "text-ink hover:bg-sun-200 dark:text-sun-100 dark:hover:bg-green-700/30"
@@ -151,8 +152,9 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer rendered outside backdrop-blur header so fixed inset-0 fills the screen */}
       <div
         className={cn(
           "fixed inset-0 z-50 overflow-y-auto bg-sun-100 px-fib-3u py-fib-2u text-ink transition-opacity duration-200 motion-reduce:transition-none lg:hidden dark:bg-green-950 dark:text-sun-100",
@@ -182,9 +184,16 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/account"
+            onClick={() => setOpen(false)}
+            className="border-b border-line py-fib-2u font-display text-fib-21 font-bold hover:text-green-700 dark:border-green-700/30"
+          >
+            Sign in / Account
+          </Link>
         </nav>
 
-        <div className="mt-fib-5u">
+        <div className="mt-fib-5u space-y-fib-2u">
           <Link
             href="/menu"
             onClick={() => setOpen(false)}
@@ -194,6 +203,6 @@ export function SiteHeader() {
           </Link>
         </div>
       </div>
-    </header>
+    </>
   )
 }

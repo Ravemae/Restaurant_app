@@ -16,7 +16,9 @@
     "FLW_SECRET_HASH",
     "FLW_API_VERSION",
     "RESEND_API_KEY",
-    "RESEND_FROM_EMAIL"
+    "RESEND_FROM_EMAIL",
+    "VERCEL_URL",
+    "VERCEL_PROJECT_PRODUCTION_URL"
   ],
   "tasks": {
     "build": {
