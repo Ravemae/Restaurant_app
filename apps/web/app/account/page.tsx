@@ -83,31 +83,59 @@ export default async function AccountPage({
             </p>
           ) : (
             <ul className="divide-y divide-border">
-              {orders.map((o) => (
-                <li
-                  key={o.id}
-                  className="flex flex-wrap items-center justify-between gap-fib-2u py-fib-2u"
-                >
-                  <div className="space-y-0.5">
-                    <p className="font-display font-bold">{o.number}</p>
-                    <p className="text-fib-13 text-muted-foreground capitalize">
-                      {o.fulfilment.replace("_", " ")} ·{" "}
-                      {o.status.replaceAll("_", " ")}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-fib-3u">
-                    <span className="font-display font-bold">
-                      {formatNairaFromKobo(o.totalKobo)}
-                    </span>
-                    <Link
-                      href={`/order/${o.number}`}
-                      className="inline-flex min-h-11 items-center rounded-full border border-border px-fib-3u text-sm font-bold hover:bg-muted"
-                    >
-                      View order
-                    </Link>
-                  </div>
-                </li>
-              ))}
+              {orders.map((o) => {
+                const showOtp =
+                  Boolean(o.handoverCode) &&
+                  !o.handoverVerifiedAt &&
+                  (o.status === "confirmed" ||
+                    o.status === "preparing" ||
+                    o.status === "ready" ||
+                    o.status === "out_for_delivery")
+
+                return (
+                  <li
+                    key={o.id}
+                    className="flex flex-wrap items-center justify-between gap-fib-2u py-fib-2u"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="font-display font-bold">{o.number}</p>
+                        {showOtp && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-yellow-500 px-2.5 py-0.5 font-display text-xs font-extrabold tracking-wider text-ink">
+                            OTP: {o.handoverCode}
+                          </span>
+                        )}
+                        {o.handoverVerifiedAt && (
+                          <span className="inline-flex items-center rounded-full bg-green-700/15 px-2.5 py-0.5 text-[0.6875rem] font-bold text-green-950">
+                            Handover verified
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-fib-13 text-muted-foreground capitalize">
+                        {o.fulfilment.replace("_", " ")} ·{" "}
+                        {o.status.replaceAll("_", " ")}
+                      </p>
+                      {showOtp && (
+                        <p className="text-xs text-muted-foreground">
+                          Give this 6-digit code to the staff/rider only when
+                          you receive your meal.
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-fib-3u">
+                      <span className="font-display font-bold">
+                        {formatNairaFromKobo(o.totalKobo)}
+                      </span>
+                      <Link
+                        href={`/order/${o.number}`}
+                        className="inline-flex min-h-11 items-center rounded-full border border-border px-fib-3u text-sm font-bold hover:bg-muted"
+                      >
+                        View order
+                      </Link>
+                    </div>
+                  </li>
+                )
+              })}
             </ul>
           )}
         </section>

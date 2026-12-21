@@ -112,6 +112,34 @@ export default async function OrderStatusPage({
           transactionIdParam={query.transaction_id}
         />
 
+        {order.handoverCode &&
+          !order.handoverVerifiedAt &&
+          (order.status === "confirmed" ||
+            order.status === "preparing" ||
+            order.status === "ready" ||
+            order.status === "out_for_delivery") && (
+            <section className="flex flex-wrap items-center justify-between gap-fib-2u rounded-lg border border-yellow-600/40 bg-yellow-200/60 p-fib-3u shadow-card">
+              <div className="space-y-1">
+                <p className="text-fib-13 font-bold tracking-wider text-ink uppercase">
+                  Handover OTP Code
+                </p>
+                <p className="text-fib-13 text-ink/80">
+                  Share this code with the staff member or rider only when you
+                  receive your meal.
+                </p>
+              </div>
+              <div className="rounded-lg bg-green-950 px-fib-3u py-fib-1u font-display text-2xl font-extrabold tracking-[0.25em] text-yellow-500">
+                {order.handoverCode}
+              </div>
+            </section>
+          )}
+
+        {order.handoverVerifiedAt && (
+          <section className="rounded-lg border border-green-700/30 bg-green-700/10 p-fib-2u text-sm font-semibold text-green-950">
+            Handover confirmed with OTP code. Enjoy your meal!
+          </section>
+        )}
+
         <OrderLiveTracker
           orderNumber={order.number}
           fulfilment={order.fulfilment}

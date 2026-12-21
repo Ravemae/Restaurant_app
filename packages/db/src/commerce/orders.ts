@@ -1,4 +1,5 @@
-import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm"
+import { randomInt, timingSafeEqual } from "node:crypto"
+import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm"
 
 import { getDb } from "../index"
 import {
@@ -13,12 +14,17 @@ import {
   promoCode,
   setting,
 } from "../schema/index"
+import type { OrderStatus } from "./order-machine"
 import {
   calculateCartPricing,
   type CartInputLine,
   type FulfilmentType,
   type PricingMenuItem,
 } from "./pricing"
+
+export function generateHandoverCode(): string {
+  return String(randomInt(100000, 1000000))
+}
 
 export async function getActiveDeliveryZones() {
   const db = getDb()
@@ -244,6 +250,7 @@ export async function createOrderFromCheckout(
         totalKobo: priced.totalKobo,
         promoCodeId: priced.promoId,
         note: input.note?.trim() || null,
+        handoverCode: generateHandoverCode(),
         placedAt: now,
       })
       .returning()
@@ -319,5 +326,152 @@ export async function getOrderByNumber(orderNumber: string) {
       },
       events: true,
     },
+  })
+}
+
+export interface HandoverOrderQueueItem {
+  id: string
+  number: string
+  status: string
+  fulfilment: string
+  tableLabel: string | null
+  guestName: string
+  guestPhone: string
+  totalKobo: number
+  placedAt: Date
+  handoverVerifiedAt: Date | null
+}
+
+export async function listOrdersAwaitingHandover(): Promise<
+  HandoverOrderQueueItem[]
+> {
+  const db = getDb()
+  return db
+    .select({
+      id: order.id,
+      number: order.number,
+      status: order.status,
+      fulfilment: order.fulfilment,
+      tableLabel: order.tableLabel,
+      guestName: order.guestName,
+      guestPhone: order.guestPhone,
+      totalKobo: order.totalKobo,
+      placedAt: order.placedAt,
+      handoverVerifiedAt: order.handoverVerifiedAt,
+    })
+    .from(order)
+    .where(
+      inArray(order.status, [
+        "confirmed",
+        "preparing",
+        "ready",
+        "out_for_delivery",
+      ])
+    )
+    .orderBy(desc(order.placedAt))
+}
+
+function safeOtpMatch(expected: string, provided: string): boolean {
+  const a = Buffer.from(expected, "utf8")
+  const b = Buffer.from(provided, "utf8")
+  if (a.length !== b.length) return false
+  return timingSafeEqual(a, b)
+}
+
+export async function verifyAndCompleteHandover(params: {
+  orderNumber: string
+  code: string
+  actorId: string
+}): Promise<{
+  ok: true
+  orderNumber: string
+  status: OrderStatus
+  guestName: string
+  fulfilment: string
+}> {
+  const normalizedNumber = params.orderNumber.trim().toUpperCase()
+  const normalizedCode = params.code.trim()
+  const db = getDb()
+
+  return db.transaction(async (tx) => {
+    const [current] = await tx
+      .select({
+        id: order.id,
+        number: order.number,
+        status: order.status,
+        fulfilment: order.fulfilment,
+        guestName: order.guestName,
+        handoverCode: order.handoverCode,
+        handoverVerifiedAt: order.handoverVerifiedAt,
+      })
+      .from(order)
+      .where(sql`upper(${order.number}) = ${normalizedNumber}`)
+      .limit(1)
+
+    if (!current) {
+      throw new Error(`Order ${normalizedNumber} not found.`)
+    }
+
+    if (
+      current.status === "delivered" ||
+      current.status === "picked_up" ||
+      current.handoverVerifiedAt
+    ) {
+      throw new Error(
+        `Order ${current.number} has already been handed over.`
+      )
+    }
+
+    if (current.status === "pending_payment") {
+      throw new Error(
+        `Order ${current.number} has not been paid yet.`
+      )
+    }
+
+    if (current.status === "cancelled" || current.status === "refunded") {
+      throw new Error(
+        `Order ${current.number} is ${current.status} and cannot be handed over.`
+      )
+    }
+
+    if (!current.handoverCode) {
+      throw new Error(
+        `Order ${current.number} does not have a handover code yet.`
+      )
+    }
+
+    if (!safeOtpMatch(current.handoverCode, normalizedCode)) {
+      throw new Error("Invalid handover OTP code. Please double-check with the customer.")
+    }
+
+    const fromStatus = current.status as OrderStatus
+    const nextStatus: OrderStatus =
+      current.fulfilment === "delivery" ? "delivered" : "picked_up"
+    const now = new Date()
+
+    await tx
+      .update(order)
+      .set({
+        status: nextStatus,
+        handoverVerifiedAt: now,
+        updatedAt: now,
+      })
+      .where(eq(order.id, current.id))
+
+    await tx.insert(orderEvent).values({
+      orderId: current.id,
+      fromStatus,
+      toStatus: nextStatus,
+      actorId: params.actorId,
+      reason: "Handover OTP verified by staff",
+    })
+
+    return {
+      ok: true,
+      orderNumber: current.number,
+      status: nextStatus,
+      guestName: current.guestName,
+      fulfilment: current.fulfilment,
+    }
   })
 }

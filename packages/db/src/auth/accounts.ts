@@ -34,6 +34,8 @@ export interface UserOrderSummary {
   fulfilment: string
   totalKobo: number
   placedAt: Date
+  handoverCode: string | null
+  handoverVerifiedAt: Date | null
 }
 
 export function normalizeNigerianPhone(raw: string): string {
@@ -247,6 +249,8 @@ export async function listUserOrders(
       fulfilment: order.fulfilment,
       totalKobo: order.totalKobo,
       placedAt: order.placedAt,
+      handoverCode: order.handoverCode,
+      handoverVerifiedAt: order.handoverVerifiedAt,
     })
     .from(order)
     .where(eq(order.userId, userId))

@@ -127,6 +127,10 @@ export const order = pgTable(
       onDelete: "restrict",
     }),
     note: text("note"),
+    handoverCode: text("handover_code"),
+    handoverVerifiedAt: timestamp("handover_verified_at", {
+      withTimezone: true,
+    }),
     placedAt: timestamp("placed_at", { withTimezone: true })
       .defaultNow()
       .notNull(),
